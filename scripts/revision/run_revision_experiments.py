@@ -436,6 +436,40 @@ def run_conformance():
                          "tests": results})
 
 
+def run_t08b():
+    """POST-HOC T08b (not pre-registered). Original T08 only overwrote age/htn/cvd on existing
+    stroke records and never constructed the central-HINTS pattern it claims to test, so its
+    0.0 reaction rate is vacuous. T08b builds an explicit admissible central pattern first."""
+    if done("conformance_T08b"):
+        return
+    w = selected_weights()
+    _, final, _ = cohort(layers(0), w, 0)
+    ev = P.evaluate(final, 0, grouped=True, return_model=True)
+    model, names, te, frame = ev["_model"], ev["_names"], ev["_test_index"], ev["_frame"]
+    pop = frame.iloc[te].reset_index(drop=True)
+    pop = pop[pop["diagnosis"] == "stroke"].reset_index(drop=True)
+    base = pop.copy()
+    base["timing"], base["trigger"] = "acute", "spontaneous"
+    base["nystagmus"], base["hit_abnormal"], base["skew"] = "central", False, True
+    base["dix_positive"] = False
+    base["duration_h"] = 48.0
+    ti = names.index("stroke")
+    out = {"post_hoc": True, "n": len(base), "note": "T08b is post-hoc; preregistered T08 is unchanged and reported separately",
+           "admissible_before_age_risk_perturbation": float(cv.check_records(base)["admissible"].mean()),
+           "variants": {}}
+    p0 = model.predict_proba(P.featurize(base))[:, ti]
+    for label, pert in (("age35_norisk", {"age": 35, "htn": False, "cvd": False}),
+                        ("age80_risk", {"age": 80, "htn": True, "cvd": True})):
+        q = base.copy()
+        for k, v in pert.items():
+            q[k] = v
+        p1 = model.predict_proba(P.featurize(q))[:, ti]
+        out["variants"][label] = {"validator_admissible_rate": float(cv.check_records(q)["admissible"].mean()),
+                                  "mean_p_stroke_before": float(p0.mean()), "mean_p_stroke_after": float(p1.mean()),
+                                  "classifier_argmax_stroke_after": float(np.mean(model.predict_proba(P.featurize(q)).argmax(1) == ti))}
+    save("conformance_T08b", out)
+
+
 # ---------------------------------------------------------------------------
 def run_baselines():
     if done("baselines"):
@@ -492,9 +526,15 @@ def run_baselines():
                               ("CTGAN", CTGANSynthesizer, {"epochs": 300, "verbose": False}),
                               ("TVAE", TVAESynthesizer, {"epochs": 300})):
             t0 = time.time()
+            np.random.seed(0)
+            import torch
+            torch.manual_seed(0)
             synth = cls(md, **kw)
-            synth.fit(tr)
-            gen = unprep(synth.sample(N_COHORT))
+            synth.fit({"cohort": tr})          # SDV 2.2 requires {table_name: DataFrame}
+            smp = synth.sample(N_COHORT)
+            if isinstance(smp, dict):
+                smp = smp["cohort"]
+            gen = unprep(smp)
             r = score(name, gen, len(tr))
             r["fit_seconds"] = time.time() - t0
             rows.append(r)
@@ -549,7 +589,7 @@ def run_export():
 
 
 SECTIONS = {"grid": run_grid, "main": run_main, "ablation": run_ablation, "rules": run_rules,
-            "cpt": run_cpt, "conformance": run_conformance, "baselines": run_baselines,
+            "cpt": run_cpt, "conformance": run_conformance, "t08b": run_t08b, "baselines": run_baselines,
             "completeness": run_completeness, "export": run_export}
 
 if __name__ == "__main__":

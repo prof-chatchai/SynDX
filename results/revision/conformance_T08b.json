@@ -1,0 +1,20 @@
+{
+  "post_hoc": true,
+  "n": 383,
+  "note": "T08b is post-hoc; preregistered T08 is unchanged and reported separately",
+  "admissible_before_age_risk_perturbation": 1.0,
+  "variants": {
+    "age35_norisk": {
+      "validator_admissible_rate": 1.0,
+      "mean_p_stroke_before": 0.9947025179862976,
+      "mean_p_stroke_after": 0.9990994334220886,
+      "classifier_argmax_stroke_after": 1.0
+    },
+    "age80_risk": {
+      "validator_admissible_rate": 1.0,
+      "mean_p_stroke_before": 0.9947025179862976,
+      "mean_p_stroke_after": 0.9963374137878418,
+      "classifier_argmax_stroke_after": 1.0
+    }
+  }
+}
