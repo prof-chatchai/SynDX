@@ -1,0 +1,34 @@
+{
+  "n_records": 3000,
+  "n_named_rules": 12,
+  "n_rules_with_placeholders": 247,
+  "n_placeholder_rules": 235,
+  "label_agreement_named_vs_with_placeholders": 1.0,
+  "records_where_any_placeholder_fired": 0,
+  "unknown_rate_named": 0.504,
+  "unknown_rate_original6": 0.7883333333333333,
+  "label_distribution_named": {
+    "unknown": 1512,
+    "tia": 305,
+    "menieres": 263,
+    "cervicogenic": 186,
+    "posterior_circulation_stroke": 182,
+    "high_risk_screen": 149,
+    "ms": 139,
+    "vestibular_migraine": 100,
+    "BPPV_posterior_canal": 80,
+    "vestibular_neuritis": 30,
+    "pppd": 25,
+    "labyrinthitis": 17,
+    "stroke": 12
+  },
+  "label_distribution_original6": {
+    "unknown": 2365,
+    "high_risk_screen": 205,
+    "posterior_circulation_stroke": 182,
+    "vestibular_migraine": 126,
+    "BPPV_posterior_canal": 80,
+    "vestibular_neuritis": 30,
+    "stroke": 12
+  }
+}

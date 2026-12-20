@@ -1,0 +1,219 @@
+{
+  "resourceType": "Bundle",
+  "id": "bundle-SYNDX-000001",
+  "type": "collection",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:Patient-SYNDX-000001",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYNDX-000001",
+        "gender": "male",
+        "extension": [
+          {
+            "url": "https://example.org/fhir/StructureDefinition/synthetic-age",
+            "valueInteger": 83
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Condition-SYNDX-000001-dx",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "SYNDX-000001-dx",
+        "subject": {
+          "reference": "Patient/SYNDX-000001"
+        },
+        "code": {
+          "text": "tia"
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "provisional"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-SYNDX-000001-timing-pattern",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "SYNDX-000001-timing-pattern",
+        "status": "final",
+        "code": {
+          "text": "timing-pattern"
+        },
+        "subject": {
+          "reference": "Patient/SYNDX-000001"
+        },
+        "valueString": "episodic"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-SYNDX-000001-trigger",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "SYNDX-000001-trigger",
+        "status": "final",
+        "code": {
+          "text": "trigger"
+        },
+        "subject": {
+          "reference": "Patient/SYNDX-000001"
+        },
+        "valueString": "spontaneous"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-SYNDX-000001-episode-duration",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "SYNDX-000001-episode-duration",
+        "status": "final",
+        "code": {
+          "text": "episode-duration"
+        },
+        "subject": {
+          "reference": "Patient/SYNDX-000001"
+        },
+        "valueQuantity": {
+          "value": 0.0506084028920788,
+          "unit": "h"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-SYNDX-000001-head-impulse-test-abnormal",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "SYNDX-000001-head-impulse-test-abnormal",
+        "status": "final",
+        "code": {
+          "text": "head-impulse-test-abnormal"
+        },
+        "subject": {
+          "reference": "Patient/SYNDX-000001"
+        },
+        "valueBoolean": true
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-SYNDX-000001-nystagmus",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "SYNDX-000001-nystagmus",
+        "status": "final",
+        "code": {
+          "text": "nystagmus"
+        },
+        "subject": {
+          "reference": "Patient/SYNDX-000001"
+        },
+        "valueString": "none"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-SYNDX-000001-skew-deviation",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "SYNDX-000001-skew-deviation",
+        "status": "final",
+        "code": {
+          "text": "skew-deviation"
+        },
+        "subject": {
+          "reference": "Patient/SYNDX-000001"
+        },
+        "valueBoolean": false
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-SYNDX-000001-dix-hallpike-positive",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "SYNDX-000001-dix-hallpike-positive",
+        "status": "final",
+        "code": {
+          "text": "dix-hallpike-positive"
+        },
+        "subject": {
+          "reference": "Patient/SYNDX-000001"
+        },
+        "valueBoolean": false
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-SYNDX-000001-hearing-symptoms",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "SYNDX-000001-hearing-symptoms",
+        "status": "final",
+        "code": {
+          "text": "hearing-symptoms"
+        },
+        "subject": {
+          "reference": "Patient/SYNDX-000001"
+        },
+        "valueBoolean": false
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-SYNDX-000001-migraine-history",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "SYNDX-000001-migraine-history",
+        "status": "final",
+        "code": {
+          "text": "migraine-history"
+        },
+        "subject": {
+          "reference": "Patient/SYNDX-000001"
+        },
+        "valueBoolean": false
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-SYNDX-000001-hypertension",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "SYNDX-000001-hypertension",
+        "status": "final",
+        "code": {
+          "text": "hypertension"
+        },
+        "subject": {
+          "reference": "Patient/SYNDX-000001"
+        },
+        "valueBoolean": true
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-SYNDX-000001-cardiovascular-disease",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "SYNDX-000001-cardiovascular-disease",
+        "status": "final",
+        "code": {
+          "text": "cardiovascular-disease"
+        },
+        "subject": {
+          "reference": "Patient/SYNDX-000001"
+        },
+        "valueBoolean": false
+      }
+    }
+  ]
+}

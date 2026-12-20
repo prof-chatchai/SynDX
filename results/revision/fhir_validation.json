@@ -1,0 +1,7 @@
+{
+  "validator": "fhir.resources R4B pydantic models (structure only)",
+  "n_records": 9820,
+  "n_valid": 9820,
+  "first_errors": [],
+  "terminology_binding": "none (text-only concepts)"
+}

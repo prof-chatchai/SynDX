@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 pubviz.py -- canonical Top-Tier visualization utilities shared, byte-identical,
-by every figure script across the ChatchaiTritham PhD reproducibility repos.
+by every figure script across the prof-chatchai PhD reproducibility repos.
 
 Mirrors _management/FIGURE_STYLE.md. One look across all papers:
   * Okabe-Ito colour-blind-safe palette (consistent series order)

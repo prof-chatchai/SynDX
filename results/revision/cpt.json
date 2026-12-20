@@ -1,0 +1,165 @@
+{
+  "method": "Dirichlet perturbation of every probability vector in Layer 2 (concentration kappa * p); scalar probabilities not perturbed",
+  "note": "selected weights give Layer 2 zero weight, so the equal-weight cohort is the informative comparison",
+  "nominal": {
+    "l2_admissible_rate": 0.651,
+    "fused_macro_f1": 0.7812756170272585,
+    "equal_conformance_pre_filter": 0.876,
+    "equal_macro_f1": 0.7246478132068589
+  },
+  "by_kappa": {
+    "10": {
+      "l2_dx_js_vs_nominal": {
+        "mean": 0.019610380633533826,
+        "sd": 0.02045269649578238,
+        "ci_low": -0.005784996271467439,
+        "ci_high": 0.04500575753853509,
+        "n": 5
+      },
+      "l2_admissible_rate": {
+        "mean": 0.62984,
+        "sd": 0.059719829202702863,
+        "ci_low": 0.555688038100126,
+        "ci_high": 0.7039919618998739,
+        "n": 5
+      },
+      "fused_conformance_pre_filter": {
+        "mean": 0.982,
+        "sd": 0.0,
+        "ci_low": 0.982,
+        "ci_high": 0.982,
+        "n": 5
+      },
+      "fused_macro_f1": {
+        "mean": 0.7812756170272585,
+        "sd": 0.0,
+        "ci_low": 0.7812756170272585,
+        "ci_high": 0.7812756170272585,
+        "n": 5
+      },
+      "fused_n_final": {
+        "mean": 9820.0,
+        "sd": 0.0,
+        "ci_low": 9820.0,
+        "ci_high": 9820.0,
+        "n": 5
+      },
+      "equal_conformance_pre_filter": {
+        "mean": 0.8668600000000002,
+        "sd": 0.01840225529656623,
+        "ci_low": 0.8440105821124994,
+        "ci_high": 0.889709417887501,
+        "n": 5
+      },
+      "equal_macro_f1": {
+        "mean": 0.7276433094657552,
+        "sd": 0.006354924229943768,
+        "ci_low": 0.7197526288381212,
+        "ci_high": 0.7355339900933892,
+        "n": 5
+      }
+    },
+    "30": {
+      "l2_dx_js_vs_nominal": {
+        "mean": 0.0063686736405906465,
+        "sd": 0.0038267046268783624,
+        "ci_low": 0.0016171922736360166,
+        "ci_high": 0.011120155007545277,
+        "n": 5
+      },
+      "l2_admissible_rate": {
+        "mean": 0.65134,
+        "sd": 0.05659379824680439,
+        "ci_low": 0.5810695181953357,
+        "ci_high": 0.7216104818046644,
+        "n": 5
+      },
+      "fused_conformance_pre_filter": {
+        "mean": 0.982,
+        "sd": 0.0,
+        "ci_low": 0.982,
+        "ci_high": 0.982,
+        "n": 5
+      },
+      "fused_macro_f1": {
+        "mean": 0.7812756170272585,
+        "sd": 0.0,
+        "ci_low": 0.7812756170272585,
+        "ci_high": 0.7812756170272585,
+        "n": 5
+      },
+      "fused_n_final": {
+        "mean": 9820.0,
+        "sd": 0.0,
+        "ci_low": 9820.0,
+        "ci_high": 9820.0,
+        "n": 5
+      },
+      "equal_conformance_pre_filter": {
+        "mean": 0.8747399999999999,
+        "sd": 0.018550417785052738,
+        "ci_low": 0.8517066140846611,
+        "ci_high": 0.8977733859153386,
+        "n": 5
+      },
+      "equal_macro_f1": {
+        "mean": 0.7284493700793486,
+        "sd": 0.00597481382497079,
+        "ci_low": 0.7210306588569123,
+        "ci_high": 0.7358680813017849,
+        "n": 5
+      }
+    },
+    "100": {
+      "l2_dx_js_vs_nominal": {
+        "mean": 0.0018208550759101084,
+        "sd": 0.0006821633274171761,
+        "ci_low": 0.0009738374313613141,
+        "ci_high": 0.0026678727204589026,
+        "n": 5
+      },
+      "l2_admissible_rate": {
+        "mean": 0.6529200000000001,
+        "sd": 0.026710990247461798,
+        "ci_low": 0.6197539250533549,
+        "ci_high": 0.6860860749466452,
+        "n": 5
+      },
+      "fused_conformance_pre_filter": {
+        "mean": 0.982,
+        "sd": 0.0,
+        "ci_low": 0.982,
+        "ci_high": 0.982,
+        "n": 5
+      },
+      "fused_macro_f1": {
+        "mean": 0.7812756170272585,
+        "sd": 0.0,
+        "ci_low": 0.7812756170272585,
+        "ci_high": 0.7812756170272585,
+        "n": 5
+      },
+      "fused_n_final": {
+        "mean": 9820.0,
+        "sd": 0.0,
+        "ci_low": 9820.0,
+        "ci_high": 9820.0,
+        "n": 5
+      },
+      "equal_conformance_pre_filter": {
+        "mean": 0.8785999999999999,
+        "sd": 0.009335952013587029,
+        "ci_low": 0.8670078844957709,
+        "ci_high": 0.8901921155042289,
+        "n": 5
+      },
+      "equal_macro_f1": {
+        "mean": 0.7194094853497948,
+        "sd": 0.008145073616850934,
+        "ci_low": 0.7092960406770317,
+        "ci_high": 0.7295229300225579,
+        "n": 5
+      }
+    }
+  }
+}

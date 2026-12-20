@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "D:\PhD-NU\Manuscript\GitHub\SynDX\scripts\revision\run_revision_experiments.py", line 559, in <module>
+    SECTIONS[name]()
+  File "D:\PhD-NU\Manuscript\GitHub\SynDX\scripts\revision\run_revision_experiments.py", line 496, in run_baselines
+    synth.fit(tr)
+  File "C:\Users\chatc\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\sdv\single_table\base.py", line 743, in fit
+    table_data = _get_single_table_data(data)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chatc\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\sdv\_utils.py", line 697, in _get_single_table_data
+    _validate_data_single_table(data)
+  File "C:\Users\chatc\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\sdv\_utils.py", line 684, in _validate_data_single_table
+    raise InvalidDataTypeError(
+sdv.errors.InvalidDataTypeError: The `data` parameter must be a dictionary containing exactly one table name mapped to a pandas DataFrame.
