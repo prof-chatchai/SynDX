@@ -1,0 +1,46 @@
+{
+  "dimensions": {
+    "timing": 3,
+    "trigger": 7,
+    "diagnosis": 16,
+    "hit": 3,
+    "nystagmus": 4,
+    "skew": 2,
+    "dix_hallpike": 3,
+    "neuro": 2,
+    "age_band": 3,
+    "htn": 2,
+    "cvd": 2,
+    "hearing": 2,
+    "duration_band": 3,
+    "sbp_band": 2
+  },
+  "total_cells": 6967296,
+  "valid_cells": 3232128,
+  "valid_fraction": 0.46389991181657847,
+  "valid_timing_trigger_diagnosis_triples": 256,
+  "valid_cells_per_diagnosis": {
+    "benign_paroxysmal_positional_vertigo": 4608,
+    "cardiovascular": 241920,
+    "cerebellar_stroke": 33600,
+    "cervicogenic": 290304,
+    "labyrinthitis": 290304,
+    "medication_induced": 290304,
+    "menieres_disease": 24192,
+    "migraine_associated_vertigo": 290304,
+    "multiple_sclerosis": 290304,
+    "orthostatic_hypotension": 20736,
+    "other": 290304,
+    "psychiatric": 290304,
+    "transient_ischemic_attack": 290304,
+    "undetermined": 290304,
+    "vestibular_migraine": 290304,
+    "vestibular_neuritis": 4032
+  },
+  "n_diagnoses_with_specific_constraints": 6,
+  "cross_check": {
+    "n_checked": 20000,
+    "n_agree": 20000,
+    "n_valid_in_sample": 9252
+  }
+}
