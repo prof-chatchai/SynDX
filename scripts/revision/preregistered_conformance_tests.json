@@ -1,0 +1,36 @@
+{
+  "description": "Pre-registered criteria-conformance (counterfactual) tests. Written and committed BEFORE any test was run. Expected outcomes are derived from the cited criteria, not from model output.",
+  "population": "records of the final merged cohort whose label is the test diagnosis and which are admissible under criteria_v2",
+  "metrics": {
+    "validator_reaction_rate": "fraction of perturbed records whose admissibility verdict for the original label changes",
+    "validator_consistency_rate": "fraction of perturbed records whose verdicts match ALL expected verdicts",
+    "classifier_reaction_rate": "fraction of perturbed records whose predicted class changes",
+    "classifier_consistency_rate": "fraction of perturbed records whose predicted probability for the target class moves in the expected direction (strictly)"
+  },
+  "tests": [
+    {"id": "T01", "criterion": "D1 Lopez-Escamez 2015: episodes 20 min-12 h", "diagnosis": "menieres",
+     "perturbation": {"duration_h": 0.05}, "expected_admissible": {"menieres": false}, "classifier_target": "menieres", "classifier_direction": "decrease"},
+    {"id": "T02", "criterion": "D1 Lopez-Escamez 2015: audiological symptoms", "diagnosis": "menieres",
+     "perturbation": {"hearing": false}, "expected_admissible": {"menieres": false}, "classifier_target": "menieres", "classifier_direction": "decrease"},
+    {"id": "T03", "criterion": "V1 Lempert 2012/2022: episodes >= 5 min", "diagnosis": "vestibular_migraine",
+     "perturbation": {"duration_h": 0.0333}, "expected_admissible": {"vestibular_migraine": false}, "classifier_target": "vestibular_migraine", "classifier_direction": "decrease"},
+    {"id": "T04", "criterion": "V1 Lempert 2012/2022: migraine history", "diagnosis": "vestibular_migraine",
+     "perturbation": {"migraine": false}, "expected_admissible": {"vestibular_migraine": false}, "classifier_target": "vestibular_migraine", "classifier_direction": "decrease"},
+    {"id": "T05", "criterion": "B1 von Brevern 2015: positive Dix-Hallpike", "diagnosis": "bppv_pc",
+     "perturbation": {"dix_positive": false}, "expected_admissible": {"bppv_pc": false}, "classifier_target": "bppv_pc", "classifier_direction": "decrease"},
+    {"id": "T06", "criterion": "B1 von Brevern 2015: attacks < 1 min", "diagnosis": "bppv_pc",
+     "perturbation": {"duration_h": 0.1667}, "expected_admissible": {"bppv_pc": false}, "classifier_target": "bppv_pc", "classifier_direction": "decrease"},
+    {"id": "T07", "criterion": "S1 Kattah 2009: peripheral HINTS pattern excludes central cause", "diagnosis": "stroke",
+     "perturbation": {"hit_abnormal": true, "nystagmus": "peripheral", "skew": false}, "expected_admissible": {"stroke": false}, "classifier_target": "stroke", "classifier_direction": "decrease"},
+    {"id": "T08", "criterion": "S1 Kattah 2009: central HINTS pattern admits stroke regardless of age / risk factors", "diagnosis": "stroke",
+     "perturbation": {"age": 35, "htn": false, "cvd": false}, "expected_admissible": {"stroke": true}, "classifier_target": "stroke", "classifier_direction": "none"},
+    {"id": "T09", "criterion": "N1/L1 Strupp 2022: audiological signs exclude vestibular neuritis", "diagnosis": "vestibular_neuritis",
+     "perturbation": {"hearing": true}, "expected_admissible": {"vestibular_neuritis": false, "labyrinthitis": true}, "classifier_target": "vestibular_neuritis", "classifier_direction": "decrease"},
+    {"id": "T10", "criterion": "N1 Strupp 2022 / S1 Kattah 2009: skew deviation is a central sign", "diagnosis": "vestibular_neuritis",
+     "perturbation": {"skew": true}, "expected_admissible": {"vestibular_neuritis": false}, "classifier_target": "vestibular_neuritis", "classifier_direction": "decrease"},
+    {"id": "T11", "criterion": "P1 Staab 2017: persistent symptoms (not episodic)", "diagnosis": "pppd",
+     "perturbation": {"timing": "episodic", "duration_h": 1.0}, "expected_admissible": {"pppd": false}, "classifier_target": "pppd", "classifier_direction": "decrease"},
+    {"id": "T12", "criterion": "P1 Staab 2017 / G3: chronic requires persistent duration", "diagnosis": "pppd",
+     "perturbation": {"duration_h": 48.0}, "expected_admissible": {"pppd": false}, "classifier_target": "pppd", "classifier_direction": "decrease"}
+  ]
+}
