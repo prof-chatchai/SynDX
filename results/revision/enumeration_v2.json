@@ -19,10 +19,10 @@
     "sbp_band": 2
   },
   "total_cells": 12644352,
-  "valid_cells": 927008,
-  "valid_fraction": 0.07331399821833495,
+  "valid_cells": 924704,
+  "valid_fraction": 0.07313178247489471,
   "valid_cells_per_diagnosis": {
-    "stroke": 9984,
+    "stroke": 7680,
     "tia": 28160,
     "ms": 143360,
     "bppv_pc": 384,

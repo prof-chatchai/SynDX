@@ -256,7 +256,7 @@ class BayesianNetworkGenerator:
                 'migraine_history': migraine_history,
                 'timing_pattern': timing_pattern,
                 'trigger_type': trigger_type,
-                'duration_hours': self._sample_duration(timing_pattern),
+                'duration_hours': self._sample_duration(timing_pattern, diagnosis),
                 'severity_score': np.random.randint(1, 11),
                 'nausea_vomiting': np.random.choice([True, False], p=[0.6, 0.4]),
                 'headache_present': self._sample_headache(diagnosis, migraine_history),
@@ -405,8 +405,10 @@ class BayesianNetworkGenerator:
             and age >= 50
             and (htn or dm or af)
         ):
-            # High suspicion for stroke - more likely central HINTS pattern
-            findings['hit_abnormal'] = np.random.choice([True, False], p=[0.8, 0.2])
+            # High suspicion for stroke - more likely central HINTS pattern.
+            # Revision 2026-12: a NORMAL head impulse test is the central sign
+            # in AVS (Kattah et al. 2009); the earlier p=[0.8, 0.2] was inverted.
+            findings['hit_abnormal'] = np.random.choice([True, False], p=[0.2, 0.8])
             findings['nystagmus_type'] = np.random.choice(
                 ['central', 'direction_changing', 'peripheral'], p=[0.6, 0.3, 0.1]
             )
@@ -459,33 +461,43 @@ class BayesianNetworkGenerator:
     ) -> str:
         """Determine diagnosis based on all clinical factors."""
         # Apply TiTrATE logic
-        if (
-            timing == 'acute'
-            and trigger == 'spontaneous'
-            and exam['hit_abnormal']
-            and exam['nystagmus_direction_changing']
-            and exam['skew_deviation']
-            and age >= 50
-            and (htn or dm or af)
-        ):
+        # Revision 2026-12: rules aligned with criteria_v2 (published criteria).
+        # Stroke: HINTS central pattern in acute spontaneous vertigo, no age or
+        # risk-factor condition (Kattah et al. 2009). Vestibular neuritis
+        # requires an ABNORMAL head impulse test (Strupp et al. 2022); the
+        # earlier code required a normal one. PPPD: persistent symptoms with
+        # motion/visual provocation and a normal examination (Staab et al. 2017).
+        central = exam['nystagmus_type'] != 'none' and (
+            (not exam['hit_abnormal'])
+            or exam['nystagmus_type'] in ('central', 'direction_changing')
+            or exam['skew_deviation']
+        )
+        if timing == 'acute' and trigger == 'spontaneous' and central:
             return 'posterior_circulation_stroke'
         elif (
             timing == 'episodic'
             and trigger == 'positional'
             and exam['dix_hallpike_positive'].startswith('positive')
+            and exam['nystagmus_type'] == 'positional'
         ):
             return 'bppv_posterior_canal'
         elif (
             timing == 'acute'
-            and trigger == 'spontaneous'
-            and not exam['hit_abnormal']
+            and exam['hit_abnormal']
             and exam['nystagmus_type'] == 'peripheral'
             and not exam['skew_deviation']
         ):
             return 'vestibular_neuritis'
-        elif migraine and timing == 'episodic' and trigger in ['spontaneous', 'stress']:
+        elif migraine and timing == 'episodic' and trigger in ['spontaneous', 'stress', 'visual']:
             return 'vestibular_migraine'
-        elif age > 65 and htn and dm and timing == 'chronic':
+        elif (
+            timing == 'chronic'
+            and trigger in ('head_movement', 'visual')
+            and not exam['hit_abnormal']
+            and exam['nystagmus_type'] == 'none'
+            and not exam['skew_deviation']
+            and exam['dix_hallpike_positive'] == 'negative'
+        ):
             return 'pppd'
         else:
             # Default to common vestibular disorders
@@ -508,12 +520,22 @@ class BayesianNetworkGenerator:
         else:
             return 0  # Routine
 
-    def _sample_duration(self, timing_pattern: str) -> float:
-        """Sample duration based on timing pattern."""
+    def _sample_duration(self, timing_pattern: str, diagnosis: str = '') -> float:
+        """Sample duration (hours) based on timing pattern and diagnosis.
+
+        Revision 2026-12: BPPV attacks last < 1 min (von Brevern et al. 2015);
+        vestibular migraine episodes 5 min-72 h (Lempert et al. 2012/2022);
+        other episodic durations are log-uniform between 10 s and 24 h; acute
+        presentations last >= 24 h (TiTrATE).
+        """
         if timing_pattern == 'acute':
-            return np.random.exponential(48)  # Hours for acute (mean 2 days)
+            return 24.0 + np.random.exponential(24)
         elif timing_pattern == 'episodic':
-            return np.random.uniform(0.01, 1)  # Hours for episodic (<1 hour)
+            if 'bppv' in diagnosis:
+                return np.random.uniform(10, 55) / 3600.0
+            if 'migraine' in diagnosis:
+                return float(np.exp(np.random.uniform(np.log(5 / 60), np.log(24))))
+            return float(np.exp(np.random.uniform(np.log(10 / 3600), np.log(24))))
         else:  # chronic
             return np.random.exponential(2160)  # Hours (3 months = 2160 hours)
 

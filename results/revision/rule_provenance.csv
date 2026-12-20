@@ -2,7 +2,7 @@ id,applies_to,rule,source,clause,source_type
 G1,all,acute -> duration >= 24 h,Newman-Toker & Edlow 2015 (TiTrATE); Bisdorff et al. 2009 (ICVD classification),acute vestibular syndrome: continuous symptoms lasting days,published-criterion (simplified)
 G2,all,episodic -> duration <= 24 h,Newman-Toker & Edlow 2015 (TiTrATE),episodic vestibular syndrome: episodes of seconds to hours,published-criterion (simplified)
 G3,all,chronic -> duration > 72 h (persistent),Bisdorff et al. 2009 (ICVD); Staab et al. 2017,chronic vestibular syndrome: symptoms lasting months,published-criterion (simplified)
-S1,stroke,acute AND spontaneous AND (HIT normal OR central nystagmus OR skew),Kattah et al. 2009 (HINTS),"any of normal HIT, direction-changing nystagmus, skew deviation in AVS indicates a central cause",published-criterion
+S1,stroke,acute AND spontaneous AND nystagmus present AND (HIT normal OR central nystagmus OR skew),Kattah et al. 2009 (HINTS),"in AVS with nystagmus, any of normal HIT, direction-changing nystagmus, skew deviation indicates a central cause",published-criterion
 T1,tia,episodic AND spontaneous AND (age >= 50 OR hypertension OR CVD),none (no published diagnostic criterion for isolated vestibular TIA),-,none
 M1,ms,age < 61 AND (focal signs OR central nystagmus),Thompson et al. 2018 (McDonald 2017) for MS itself,clinical attack with objective brainstem/cerebellar evidence,proxy
 B1,bppv_pc,episodic AND positional AND duration < 1 min AND Dix-Hallpike positive AND positional nystagmus AND no focal signs,"von Brevern et al. 2015 (Barany BPPV criteria, posterior canal canalolithiasis)",A recurrent positional attacks; B duration < 1 min; C positional upbeat-torsional nystagmus on Dix-Hallpike; D not better accounted for,published-criterion

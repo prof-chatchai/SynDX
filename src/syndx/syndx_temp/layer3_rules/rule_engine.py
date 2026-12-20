@@ -22,7 +22,8 @@ class RuleBasedExpertSystem:
     diagnostic rationale, ensuring complete traceability.
     """
 
-    def __init__(self, rule_count: int = 247, random_seed: int = 42):
+    def __init__(self, rule_count: int = 247, random_seed: int = 42,
+                 include_placeholder_rules: bool = False):
         """
         Initialize rule-based expert system.
 
@@ -31,6 +32,7 @@ class RuleBasedExpertSystem:
             random_seed: Random seed for reproducibility
         """
         self.rule_count = rule_count
+        self.include_placeholder_rules = include_placeholder_rules
         self.random_seed = random_seed
         np.random.seed(random_seed)
 
@@ -53,8 +55,10 @@ class RuleBasedExpertSystem:
         stroke_rules = [
             {
                 'id': 'stroke_rule_001',
+                # Revision 2026-12: age / risk-factor condition removed; HINTS
+                # central pattern alone admits stroke (Kattah et al. 2009).
                 'condition': "(timing == 'acute' and trigger == 'spontaneous' and "
-                "hints_central == True and age >= 50 and cvd_risk == True)",
+                "hints_central == True)",
                 'action': {
                     'diagnosis': 'posterior_circulation_stroke',
                     'confidence': 0.95,
@@ -69,7 +73,7 @@ class RuleBasedExpertSystem:
             },
             {
                 'id': 'stroke_rule_002',
-                'condition': "(onset == 'acute' and focal_neurological_signs == True and age >= 50)",
+                'condition': "(onset == 'acute' and focal_neurological_signs == True)",
                 'action': {
                     'diagnosis': 'stroke',
                     'confidence': 0.92,
@@ -86,8 +90,11 @@ class RuleBasedExpertSystem:
         bppv_rules = [
             {
                 'id': 'bppv_rule_001',
+                # Revision 2026-12: duration is in hours; attacks last < 1 min
+                # (von Brevern et al. 2015). The earlier 'duration < 60' meant < 60 h.
                 'condition': "(timing == 'episodic' and trigger == 'positional' and "
-                "duration < 60 and dix_hallpike_positive == True)",
+                "duration < 0.0167 and dix_hallpike_positive == True and "
+                "nystagmus_type == 'positional')",
                 'action': {
                     'diagnosis': 'BPPV_posterior_canal',
                     'confidence': 0.92,
@@ -105,8 +112,10 @@ class RuleBasedExpertSystem:
         vestibular_neuritis_rules = [
             {
                 'id': 'vn_rule_001',
-                'condition': "(timing == 'acute' and spontaneous_onset == True and "
-                "hit_abnormal == True and nystagmus_peripheral == True)",
+                'condition': "(timing == 'acute' and hit_abnormal == True and "
+                "nystagmus_peripheral == True and skew_deviation == False and "
+                "focal_neurological_signs == False and hearing_loss == False and "
+                "tinnitus == False)",
                 'action': {
                     'diagnosis': 'vestibular_neuritis',
                     'confidence': 0.88,
@@ -124,7 +133,8 @@ class RuleBasedExpertSystem:
             {
                 'id': 'vm_rule_001',
                 'condition': "(migraine_history == True and episodic_vertigo == True and "
-                "headache_present == True)",
+                "headache_present == True and duration >= 0.0833 and duration <= 24 and "
+                "focal_neurological_signs == False and skew_deviation == False)",
                 'action': {
                     'diagnosis': 'vestibular_migraine',
                     'confidence': 0.85,
@@ -154,6 +164,54 @@ class RuleBasedExpertSystem:
             }
         ]
 
+        # Revision 2026-12: rules derived from published criteria (criteria_v2).
+        criteria_rules = [
+            {'id': 'menieres_rule_001',
+             'condition': "(timing == 'episodic' and (hearing_loss == True or tinnitus == True) "
+             "and duration >= 0.333 and duration <= 12)",
+             'action': {'diagnosis': 'menieres', 'confidence': 0.87, 'urgency': 'routine',
+                        'source': 'Lopez-Escamez et al., J Vestib Res 2015',
+                        'reference': 'Lopez-Escamez et al., J Vestib Res. 2015;25(1):1-7',
+                        'rationale': 'Episodes of 20 min to 12 h with aural symptoms'}},
+            {'id': 'labyrinthitis_rule_001',
+             'condition': "(timing == 'acute' and hit_abnormal == True and nystagmus_peripheral == True "
+             "and skew_deviation == False and focal_neurological_signs == False and "
+             "(hearing_loss == True or tinnitus == True))",
+             'action': {'diagnosis': 'labyrinthitis', 'confidence': 0.89, 'urgency': 'urgent',
+                        'source': 'Strupp et al., J Vestib Res 2022 (exclusion criterion D)',
+                        'reference': 'Strupp et al., J Vestib Res. 2022;32(5):389-406',
+                        'rationale': 'Peripheral acute vestibular syndrome with audiological signs'}},
+            {'id': 'tia_rule_001',
+             'condition': "(timing == 'episodic' and trigger == 'spontaneous' and duration <= 24 "
+             "and (age >= 50 or cvd_risk == True))",
+             'action': {'diagnosis': 'tia', 'confidence': 0.80, 'urgency': 'emergency',
+                        'source': 'No published diagnostic criterion',
+                        'reference': '-',
+                        'rationale': 'Spontaneous episodic vertigo with vascular risk'}},
+            {'id': 'ms_rule_001',
+             'condition': "(age < 61 and (focal_neurological_signs == True or nystagmus_type == 'central'))",
+             'action': {'diagnosis': 'ms', 'confidence': 0.78, 'urgency': 'urgent',
+                        'source': 'Thompson et al., Lancet Neurol 2018 (proxy)',
+                        'reference': 'Thompson et al., Lancet Neurol. 2018;17(2):162-173',
+                        'rationale': 'Central signs in a younger patient'}},
+            {'id': 'pppd_rule_001',
+             'condition': "(timing == 'chronic' and trigger == 'head_movement' and hit_abnormal == False "
+             "and nystagmus_type == 'none' and skew_deviation == False and "
+             "dix_hallpike_positive == False and focal_neurological_signs == False)",
+             'action': {'diagnosis': 'pppd', 'confidence': 0.83, 'urgency': 'routine',
+                        'source': 'Staab et al., J Vestib Res 2017',
+                        'reference': 'Staab et al., J Vestib Res. 2017;27(4):191-208',
+                        'rationale': 'Persistent motion-provoked dizziness with normal examination'}},
+            {'id': 'cervicogenic_rule_001',
+             'condition': "(trigger == 'head_movement' and hit_abnormal == False and "
+             "focal_neurological_signs == False and dix_hallpike_positive == False and "
+             "timing != 'chronic')",
+             'action': {'diagnosis': 'cervicogenic', 'confidence': 0.70, 'urgency': 'routine',
+                        'source': 'No published diagnostic criterion',
+                        'reference': '-',
+                        'rationale': 'Head-movement provoked dizziness without vestibular signs'}},
+        ]
+
         # Combine all rules
         all_rules = (
             stroke_rules
@@ -161,9 +219,15 @@ class RuleBasedExpertSystem:
             + vestibular_neuritis_rules
             + vm_rules
             + screening_rules
+            + criteria_rules
         )
+        self.n_named_rules = len(all_rules)
 
-        # Add additional generic rules to reach target count
+        # Placeholder rules (legacy). Their conditions reference variables that
+        # do not exist, so they never fire; kept only for the ablation study.
+        if not self.include_placeholder_rules:
+            logger.info(f"Generated {len(all_rules)} clinical rules")
+            return all_rules
         for i in range(len(all_rules), self.rule_count):
             rule = {
                 'id': f'generic_rule_{i:03d}',
@@ -226,13 +290,13 @@ class RuleBasedExpertSystem:
 
             # Generate duration based on timing pattern
             if timing_pattern == 'acute':
-                duration_hours = np.random.exponential(
-                    48
-                )  # Hours for acute (mean 2 days)
+                duration_hours = 24.0 + np.random.exponential(24)  # >= 24 h (AVS)
             elif timing_pattern == 'episodic':
-                duration_hours = np.random.uniform(
-                    0.01, 1
-                )  # Hours for episodic (<1 hour)
+                # Revision 2026-12: log-uniform 10 s - 24 h (was 36 s - 1 h, which
+                # made the < 1 min BPPV criterion almost unreachable).
+                duration_hours = float(
+                    np.exp(np.random.uniform(np.log(10 / 3600), np.log(24)))
+                )
             else:  # chronic
                 duration_hours = np.random.exponential(
                     2160
@@ -246,6 +310,17 @@ class RuleBasedExpertSystem:
                 atrial_fibrillation,
                 timing_pattern,
                 trigger_type,
+            )
+
+            focal_signs = bool(np.random.choice([True, False], p=[0.02, 0.98]))
+            # HINTS central pattern: normal HIT, direction-changing / central
+            # nystagmus, or skew (Kattah et al. 2009). Revision 2026-12: the
+            # earlier definition used an ABNORMAL HIT, which is the peripheral sign.
+            hints_central = examination_findings['nystagmus_type'] != 'none' and (
+                (not examination_findings['hit_abnormal'])
+                or examination_findings['nystagmus_direction_changing']
+                or examination_findings['nystagmus_type'] == 'central'
+                or examination_findings['skew_deviation']
             )
 
             # Build the condition-evaluation record BEFORE applying rules.
@@ -276,14 +351,11 @@ class RuleBasedExpertSystem:
                 'nystagmus_peripheral': examination_findings['nystagmus_type'] == 'peripheral',
                 'skew_deviation': examination_findings['skew_deviation'],
                 'dix_hallpike_positive': examination_findings['dix_hallpike_positive'] != 'negative',
-                # Rare neurological signs
-                'focal_neurological_signs': np.random.choice(
-                    [True, False], p=[0.98, 0.02]
-                ),
+                # Rare neurological signs. Revision 2026-12: p was reversed
+                # (98% True) and the value was re-drawn for the output record.
+                'focal_neurological_signs': focal_signs,
                 'cvd_risk': hypertension or diabetes or atrial_fibrillation,
-                'hints_central': examination_findings['hit_abnormal']
-                or examination_findings['nystagmus_direction_changing']
-                or examination_findings['skew_deviation'],
+                'hints_central': hints_central,
                 'spontaneous_onset': trigger_type == 'spontaneous',
                 'episodic_vertigo': timing_pattern == 'episodic',
                 'headache_present': migraine_history and np.random.random() < 0.8,
@@ -313,13 +385,9 @@ class RuleBasedExpertSystem:
                 'nystagmus_type': examination_findings['nystagmus_type'],
                 'skew_deviation': examination_findings['skew_deviation'],
                 'dix_hallpike_positive': examination_findings['dix_hallpike_positive'],
-                'focal_neurological_signs': np.random.choice(
-                    [True, False], p=[0.98, 0.02]
-                ),
+                'focal_neurological_signs': focal_signs,
                 'cvd_risk': hypertension or diabetes or atrial_fibrillation,
-                'hints_central': examination_findings['hit_abnormal']
-                or examination_findings['nystagmus_direction_changing']
-                or examination_findings['skew_deviation'],
+                'hints_central': hints_central,
                 'spontaneous_onset': trigger_type == 'spontaneous',
                 'episodic_vertigo': timing_pattern == 'episodic',
                 'diagnosis': diagnosis,
@@ -430,8 +498,9 @@ class RuleBasedExpertSystem:
             and age >= 50
             and (htn or dm or af)
         ):
-            # High suspicion for stroke - more likely central HINTS pattern
-            findings['hit_abnormal'] = np.random.choice([True, False], p=[0.8, 0.2])
+            # High suspicion for stroke - more likely central HINTS pattern.
+            # Revision 2026-12: normal HIT is the central sign (was inverted).
+            findings['hit_abnormal'] = np.random.choice([True, False], p=[0.2, 0.8])
             findings['nystagmus_type'] = np.random.choice(
                 ['central', 'direction_changing', 'peripheral'], p=[0.6, 0.3, 0.1]
             )
