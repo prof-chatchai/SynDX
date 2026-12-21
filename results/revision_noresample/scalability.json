@@ -1,0 +1,69 @@
+{
+  "pipeline": "v2 (L1 v2 + L2 + L3 + pool + validator)",
+  "weights": [
+    0.2,
+    0.1,
+    0.7
+  ],
+  "reps": 3,
+  "loglog_slope": 0.9446054623088465,
+  "loglog_r2": 0.9984557104647055,
+  "rows": [
+    {
+      "n": 500,
+      "t_total_s": 4.786493333333358,
+      "t_total_sd": 0.25067816135791365,
+      "t_generate_s": 4.7647253666664255,
+      "t_pool_s": 0.015237833333533976,
+      "t_validate_s": 0.006530133333399135,
+      "peak_mb": 469.5221354166667,
+      "baseline_mb": 248.265625,
+      "n_final": 467.0
+    },
+    {
+      "n": 1000,
+      "t_total_s": 8.471333733333267,
+      "t_total_sd": 0.41439151631912274,
+      "t_generate_s": 8.453992800000075,
+      "t_pool_s": 0.011650100000224484,
+      "t_validate_s": 0.005690833332967789,
+      "peak_mb": 471.2369791666667,
+      "baseline_mb": 248.36588541666666,
+      "n_final": 947.0
+    },
+    {
+      "n": 2000,
+      "t_total_s": 16.108297000000068,
+      "t_total_sd": 0.5828917494488502,
+      "t_generate_s": 16.08314583333352,
+      "t_pool_s": 0.017373899999862868,
+      "t_validate_s": 0.00777726666668362,
+      "peak_mb": 470.0520833333333,
+      "baseline_mb": 248.17578125,
+      "n_final": 1890.0
+    },
+    {
+      "n": 5000,
+      "t_total_s": 39.14080520000001,
+      "t_total_sd": 1.8518149342306058,
+      "t_generate_s": 39.09801993333349,
+      "t_pool_s": 0.030008200000035384,
+      "t_validate_s": 0.01277706666648252,
+      "peak_mb": 689.3190104166666,
+      "baseline_mb": 248.28255208333334,
+      "n_final": 4718.0
+    },
+    {
+      "n": 10000,
+      "t_total_s": 80.38798623333332,
+      "t_total_sd": 2.9122145182711208,
+      "t_generate_s": 80.29983433333352,
+      "t_pool_s": 0.06146290000015142,
+      "t_validate_s": 0.02668899999965409,
+      "peak_mb": 1060.0703125,
+      "baseline_mb": 248.33723958333334,
+      "n_final": 9412.0
+    }
+  ],
+  "caveat": "peak_mb is process peak working set incl. ~baseline_mb interpreter/imports; single machine; evaluation excluded."
+}

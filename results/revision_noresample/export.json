@@ -1,0 +1,27 @@
+{
+  "path": "results/revision_noresample/final_cohort.csv",
+  "n": 9448,
+  "seed": 0,
+  "weights": [
+    0.2,
+    0.1,
+    0.7
+  ],
+  "size_bytes": 1260310,
+  "class_counts": {
+    "tia": 1841,
+    "other": 1130,
+    "stroke": 1090,
+    "cervicogenic": 1045,
+    "menieres": 920,
+    "ms": 918,
+    "vestibular_migraine": 716,
+    "bppv_pc": 611,
+    "vestibular_neuritis": 312,
+    "pppd": 225,
+    "labyrinthitis": 209,
+    "medication_induced": 156,
+    "orthostatic_hod": 145,
+    "cardiovascular": 130
+  }
+}

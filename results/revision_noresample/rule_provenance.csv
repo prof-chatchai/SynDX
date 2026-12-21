@@ -1,0 +1,18 @@
+id,applies_to,rule,source,clause,source_type
+G1,all,acute -> duration >= 24 h,Newman-Toker & Edlow 2015 (TiTrATE); Bisdorff et al. 2009 (ICVD classification),acute vestibular syndrome: continuous symptoms lasting days,published-criterion (simplified)
+G2,all,episodic -> duration <= 24 h,Newman-Toker & Edlow 2015 (TiTrATE),episodic vestibular syndrome: episodes of seconds to hours,published-criterion (simplified)
+G3,all,chronic -> duration > 72 h (persistent),Bisdorff et al. 2009 (ICVD); Staab et al. 2017,chronic vestibular syndrome: symptoms lasting months,published-criterion (simplified)
+S1,stroke,acute AND spontaneous AND nystagmus present AND (HIT normal OR central nystagmus OR skew),Kattah et al. 2009 (HINTS),"in AVS with nystagmus, any of normal HIT, direction-changing nystagmus, skew deviation indicates a central cause",published-criterion
+T1,tia,episodic AND spontaneous AND (age >= 50 OR hypertension OR CVD),none (no published diagnostic criterion for isolated vestibular TIA),-,none
+M1,ms,age < 61 AND (focal signs OR central nystagmus),Thompson et al. 2018 (McDonald 2017) for MS itself,clinical attack with objective brainstem/cerebellar evidence,proxy
+B1,bppv_pc,episodic AND positional AND duration < 1 min AND Dix-Hallpike positive AND positional nystagmus AND no focal signs,"von Brevern et al. 2015 (Barany BPPV criteria, posterior canal canalolithiasis)",A recurrent positional attacks; B duration < 1 min; C positional upbeat-torsional nystagmus on Dix-Hallpike; D not better accounted for,published-criterion
+N1,vestibular_neuritis,acute AND HIT abnormal AND peripheral nystagmus AND no skew AND no focal signs AND no hearing symptoms,"Strupp et al. 2022 (Barany criteria, acute unilateral vestibulopathy)","A acute vertigo >= 24 h; B spontaneous peripheral nystagmus; C unambiguous HIT deficit; D no acute central, audiological signs",published-criterion
+L1,labyrinthitis,N1 pattern with hearing symptoms present,Strupp et al. 2022 (exclusion D) used inversely,AUVP with audiological signs is excluded from vestibular neuritis,proxy
+D1,menieres,episodic AND hearing symptoms AND 20 min <= duration <= 12 h,Lopez-Escamez et al. 2015 (Barany Meniere's disease criteria),definite MD: >= 2 spontaneous episodes 20 min-12 h; SNHL; fluctuating aural symptoms,published-criterion (simplified)
+V1,vestibular_migraine,episodic AND 5 min <= duration <= 24 h AND migraine history AND no focal signs AND no skew,Lempert et al. 2012; Lempert et al. 2022 (Barany/ICHD vestibular migraine criteria),A >= 5 episodes 5 min-72 h; B migraine history; D not better accounted for,published-criterion (simplified)
+P1,pppd,"chronic AND trigger in {visual, head movement, orthostatic} AND normal bedside examination",Staab et al. 2017 (Barany PPPD criteria),"A persistent >= 3 months; B exacerbated by upright posture, motion, visual stimuli",published-criterion (simplified)
+O1,orthostatic_hod,orthostatic trigger AND SBP <= 120,Kim et al. 2019 (Barany hemodynamic orthostatic dizziness),symptoms on standing (criterion); resting SBP is a proxy for the postural drop,proxy
+C1,cardiovascular,hypertension OR CVD OR age > 60,none,-,none
+R1,medication_induced,"HIT normal AND nystagmus in {none, central} AND Dix-Hallpike negative",none,-,none
+K1,cervicogenic,head-movement trigger AND HIT normal AND no focal signs AND Dix-Hallpike negative,none (no accepted consensus criteria; entity debated),-,none
+Z1,other,global constraints only,residual class,-,none

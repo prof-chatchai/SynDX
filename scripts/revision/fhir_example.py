@@ -2,7 +2,7 @@
 
 Structural validation uses the `fhir.resources` (R4B) pydantic models. No
 terminology binding (SNOMED CT / LOINC codes) is produced: concepts are given
-as text only. Writes results/revision/fhir_example_bundle.json and
+as text only. Writes results/revision_noresample/fhir_example_bundle.json and
 results/revision/fhir_validation.json.
 """
 import json
@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "results" / "revision"
+OUT = ROOT / "results" / "revision_noresample"
 
 
 def to_bundle(r: pd.Series) -> dict:
@@ -53,7 +53,7 @@ def to_bundle(r: pd.Series) -> dict:
 
 def main():
     from fhir.resources.R4B.bundle import Bundle
-    df = pd.read_csv(ROOT / "results" / "final_cohort.csv")
+    df = pd.read_csv(OUT / "final_cohort.csv")
     n_ok, errors = 0, []
     for _, r in df.iterrows():
         try:

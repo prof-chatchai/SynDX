@@ -1,0 +1,150 @@
+{
+  "spec_file": "scripts/revision/preregistered_conformance_tests.json",
+  "model": "XGBoost trained on the grouped training split of the seed-0 final cohort",
+  "tests": [
+    {
+      "id": "T01",
+      "criterion": "D1 Lopez-Escamez 2015: episodes 20 min-12 h",
+      "diagnosis": "menieres",
+      "n": 232,
+      "validator_reaction_rate": 1.0,
+      "validator_consistency_rate": 1.0,
+      "classifier_reaction_rate": 0.8103448275862069,
+      "classifier_consistency_rate": 1.0,
+      "classifier_expected_direction": "decrease",
+      "mean_delta_p_target": -0.6870583891868591
+    },
+    {
+      "id": "T02",
+      "criterion": "D1 Lopez-Escamez 2015: audiological symptoms",
+      "diagnosis": "menieres",
+      "n": 232,
+      "validator_reaction_rate": 1.0,
+      "validator_consistency_rate": 1.0,
+      "classifier_reaction_rate": 0.7327586206896551,
+      "classifier_consistency_rate": 1.0,
+      "classifier_expected_direction": "decrease",
+      "mean_delta_p_target": -0.6906599402427673
+    },
+    {
+      "id": "T03",
+      "criterion": "V1 Lempert 2012/2022: episodes >= 5 min",
+      "diagnosis": "vestibular_migraine",
+      "n": 222,
+      "validator_reaction_rate": 1.0,
+      "validator_consistency_rate": 1.0,
+      "classifier_reaction_rate": 0.9009009009009009,
+      "classifier_consistency_rate": 0.9954954954954955,
+      "classifier_expected_direction": "decrease",
+      "mean_delta_p_target": -0.733675479888916
+    },
+    {
+      "id": "T04",
+      "criterion": "V1 Lempert 2012/2022: migraine history",
+      "diagnosis": "vestibular_migraine",
+      "n": 222,
+      "validator_reaction_rate": 1.0,
+      "validator_consistency_rate": 1.0,
+      "classifier_reaction_rate": 0.7972972972972973,
+      "classifier_consistency_rate": 1.0,
+      "classifier_expected_direction": "decrease",
+      "mean_delta_p_target": -0.7700518369674683
+    },
+    {
+      "id": "T05",
+      "criterion": "B1 von Brevern 2015: positive Dix-Hallpike",
+      "diagnosis": "bppv_pc",
+      "n": 216,
+      "validator_reaction_rate": 1.0,
+      "validator_consistency_rate": 1.0,
+      "classifier_reaction_rate": 0.9398148148148148,
+      "classifier_consistency_rate": 1.0,
+      "classifier_expected_direction": "decrease",
+      "mean_delta_p_target": -0.8663421273231506
+    },
+    {
+      "id": "T06",
+      "criterion": "B1 von Brevern 2015: attacks < 1 min",
+      "diagnosis": "bppv_pc",
+      "n": 216,
+      "validator_reaction_rate": 1.0,
+      "validator_consistency_rate": 1.0,
+      "classifier_reaction_rate": 1.0,
+      "classifier_consistency_rate": 1.0,
+      "classifier_expected_direction": "decrease",
+      "mean_delta_p_target": -0.9800204634666443
+    },
+    {
+      "id": "T07",
+      "criterion": "S1 Kattah 2009: peripheral HINTS pattern excludes central cause",
+      "diagnosis": "stroke",
+      "n": 294,
+      "validator_reaction_rate": 1.0,
+      "validator_consistency_rate": 1.0,
+      "classifier_reaction_rate": 1.0,
+      "classifier_consistency_rate": 1.0,
+      "classifier_expected_direction": "decrease",
+      "mean_delta_p_target": -0.9854610562324524
+    },
+    {
+      "id": "T08",
+      "criterion": "S1 Kattah 2009: central HINTS pattern admits stroke regardless of age / risk factors",
+      "diagnosis": "stroke",
+      "n": 294,
+      "validator_reaction_rate": 0.0,
+      "validator_consistency_rate": 1.0,
+      "classifier_reaction_rate": 0.003401360544217687,
+      "classifier_consistency_rate": null,
+      "classifier_expected_direction": "none",
+      "mean_delta_p_target": 0.001390653196722269
+    },
+    {
+      "id": "T09",
+      "criterion": "N1/L1 Strupp 2022: audiological signs exclude vestibular neuritis",
+      "diagnosis": "vestibular_neuritis",
+      "n": 71,
+      "validator_reaction_rate": 1.0,
+      "validator_consistency_rate": 1.0,
+      "classifier_reaction_rate": 1.0,
+      "classifier_consistency_rate": 1.0,
+      "classifier_expected_direction": "decrease",
+      "mean_delta_p_target": -0.9856367707252502
+    },
+    {
+      "id": "T10",
+      "criterion": "N1 Strupp 2022 / S1 Kattah 2009: skew deviation is a central sign",
+      "diagnosis": "vestibular_neuritis",
+      "n": 71,
+      "validator_reaction_rate": 1.0,
+      "validator_consistency_rate": 1.0,
+      "classifier_reaction_rate": 0.8309859154929577,
+      "classifier_consistency_rate": 1.0,
+      "classifier_expected_direction": "decrease",
+      "mean_delta_p_target": -0.7600122690200806
+    },
+    {
+      "id": "T11",
+      "criterion": "P1 Staab 2017: persistent symptoms (not episodic)",
+      "diagnosis": "pppd",
+      "n": 67,
+      "validator_reaction_rate": 1.0,
+      "validator_consistency_rate": 1.0,
+      "classifier_reaction_rate": 0.9701492537313433,
+      "classifier_consistency_rate": 1.0,
+      "classifier_expected_direction": "decrease",
+      "mean_delta_p_target": -0.9252442121505737
+    },
+    {
+      "id": "T12",
+      "criterion": "P1 Staab 2017 / G3: chronic requires persistent duration",
+      "diagnosis": "pppd",
+      "n": 67,
+      "validator_reaction_rate": 1.0,
+      "validator_consistency_rate": 1.0,
+      "classifier_reaction_rate": 0.07462686567164178,
+      "classifier_consistency_rate": 0.9253731343283582,
+      "classifier_expected_direction": "decrease",
+      "mean_delta_p_target": -0.08718928694725037
+    }
+  ]
+}

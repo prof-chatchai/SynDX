@@ -1,0 +1,47 @@
+{
+  "selection_seed": 100,
+  "reference": "independent Layer-1 v2 sample (seed 999)",
+  "selection_rule": "Pareto set over (macro-F1 up, mean JS down, coverage entropy up, pre-filter conformance up); pick max of the minimum min-max-normalised objective",
+  "n_grid": 66,
+  "n_pareto": 21,
+  "selected_weights": [
+    0.2,
+    0.1,
+    0.7
+  ],
+  "selected_row": {
+    "w_l1": 0.2,
+    "w_l2": 0.1,
+    "w_l3": 0.7,
+    "macro_f1": 0.7726063281010814,
+    "mean_js": 0.0190162077129315,
+    "mean_kl": 0.08459433465268258,
+    "mean_wasserstein_std": 0.2602412406851415,
+    "coverage_entropy": 0.8990716763854654,
+    "n_classes_ge30": 14,
+    "conformance_pre_filter": 0.9405,
+    "n_final": 9405,
+    "pareto": true,
+    "maximin_score": 0.47319702034463673
+  },
+  "f1_only_weights": [
+    0.0,
+    0.1,
+    0.9
+  ],
+  "f1_only_row": {
+    "w_l1": 0.0,
+    "w_l2": 0.1,
+    "w_l3": 0.9,
+    "macro_f1": 0.9177122733509516,
+    "mean_js": 0.0351385656927465,
+    "mean_kl": 0.31563302899032214,
+    "mean_wasserstein_std": 0.33554446015946116,
+    "coverage_entropy": 0.8140477607792367,
+    "n_classes_ge30": 11,
+    "conformance_pre_filter": 0.9381,
+    "n_final": 9381,
+    "pareto": true,
+    "maximin_score": 0.024912341443788535
+  }
+}

@@ -36,7 +36,8 @@ from xgboost import XGBClassifier  # noqa: E402
 
 from syndx.phase1_knowledge import criteria_v2 as cv  # noqa: E402
 
-RESULTS = ROOT / "results" / "revision"
+# No-resampling protocol: results go to a new folder; results/revision/ (resampled cohort) is kept.
+RESULTS = ROOT / "results" / "revision_noresample"
 VALID_CELLS_CSV = RESULTS / "valid_cells_v2.csv.gz"
 CANON_COLS = ["timing", "trigger", "diagnosis", "hit_abnormal", "nystagmus", "skew",
               "dix_positive", "neuro", "age", "htn", "cvd", "hearing", "migraine",
@@ -46,6 +47,11 @@ FEATURES = ["age", "sex_female", "timing_acute", "timing_episodic", "timing_chro
             "log_duration", "hearing", "hit_abnormal", "nys_none", "nys_peripheral",
             "nys_central", "nys_positional", "skew", "dix_positive", "htn", "cvd", "migraine"]
 CLASS_MIN = 10
+# Layer 3 drops unlabelled records (about half), so it is generated at 3x the request;
+# every quota can then be filled without sampling with replacement.
+L3_OVERSAMPLE = 3.0
+# Layers 1 and 2 contain a few exact duplicates, so they get a 10% margin.
+L12_OVERSAMPLE = 1.1
 
 # ---------------------------------------------------------------------------
 # Layer 1 (v2): sampling from the enumerated valid cells
@@ -196,9 +202,9 @@ def build_layer3(n: int, seed: int, placeholders: bool = False) -> Tuple[pd.Data
 
 
 def build_layers(n: int, seed: int, l1_mode: str = "diversity", legacy_l1: bool = False) -> Dict:
-    l1 = build_layer1_legacy(n, seed) if legacy_l1 else build_layer1_v2(n, seed, l1_mode)
-    l2, raw2 = build_layer2(n, seed)
-    l3, raw3, gen3 = build_layer3(n, seed)
+    l1 = build_layer1_legacy(n, seed) if legacy_l1 else build_layer1_v2(int(round(L12_OVERSAMPLE * n)), seed, l1_mode)
+    l2, raw2 = build_layer2(int(round(L12_OVERSAMPLE * n)), seed)
+    l3, raw3, gen3 = build_layer3(int(round(L3_OVERSAMPLE * n)), seed)
     return {"L1": l1, "L2": l2, "L3": l3,
             "meta": {"l3_unknown_fraction": float((raw3["diagnosis"] == "unknown").mean()),
                      "l3_n_rules": len(gen3.rules)}}
@@ -217,9 +223,13 @@ def pool(layers: List[pd.DataFrame], weights, total: int, seed: int) -> pd.DataF
     for df, q in zip(layers, quotas):
         if q <= 0:
             continue
-        idx = rng.choice(len(df), size=q, replace=q > len(df))
+        df = df.drop_duplicates(subset=CANON_COLS)
+        if q > len(df):
+            raise ValueError(f"quota {q} exceeds {len(df)} unique records; generate more")
+        idx = rng.choice(len(df), size=q, replace=False)
         parts.append(df.iloc[idx])
-    out = pd.concat(parts, ignore_index=True)
+    # exact duplicates across layers are removed too (the cohort may then be smaller)
+    out = pd.concat(parts, ignore_index=True).drop_duplicates(subset=CANON_COLS, ignore_index=True)
     return out.iloc[rng.permutation(len(out))].reset_index(drop=True)
 
 

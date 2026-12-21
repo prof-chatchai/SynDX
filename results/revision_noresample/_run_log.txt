@@ -1,0 +1,336 @@
+[grid] 281s
+[main] 831s
+[rules] 122s
+Generating archetypes:   0%|          | 0/2000 [00:00<?, ?it/s]Generating archetypes:  13%|█▎        | 255/2000 [00:00<00:00, 2543.63it/s]Generating archetypes:  26%|██▌       | 510/2000 [00:00<00:00, 2434.54it/s]Generating archetypes:  43%|████▎     | 865/2000 [00:00<00:00, 2797.33it/s]Generating archetypes:  61%|██████▏   | 1229/2000 [00:00<00:00, 2942.75it/s]Generating archetypes:  77%|███████▋  | 1540/2000 [00:00<00:00, 2991.57it/s]Generating archetypes:  92%|█████████▎| 1850/2000 [00:00<00:00, 3010.83it/s]Generating archetypes: 100%|██████████| 2000/2000 [00:00<00:00, 2942.05it/s]
+[completeness] 6s
+[export] 0s
+[conformance] 4s
+[t08b] 3s
+Generating archetypes:   0%|          | 0/10000 [00:00<?, ?it/s]Generating archetypes:   3%|▎         | 261/10000 [00:00<00:03, 2594.07it/s]Generating archetypes:   6%|▌         | 599/10000 [00:00<00:03, 3038.91it/s]Generating archetypes:   9%|▉         | 908/10000 [00:00<00:02, 3059.53it/s]Generating archetypes:  12%|█▏        | 1214/10000 [00:00<00:03, 2908.59it/s]Generating archetypes:  15%|█▌        | 1506/10000 [00:00<00:03, 2802.99it/s]Generating archetypes:  18%|█▊        | 1796/10000 [00:00<00:02, 2826.43it/s]Generating archetypes:  21%|██        | 2113/10000 [00:00<00:02, 2927.09it/s]Generating archetypes:  24%|██▍       | 2440/10000 [00:00<00:02, 3031.31it/s]Generating archetypes:  27%|██▋       | 2744/10000 [00:00<00:02, 2988.71it/s]Generating archetypes:  30%|███       | 3044/10000 [00:01<00:02, 2886.26it/s]Generating archetypes:  33%|███▎      | 3334/10000 [00:01<00:02, 2513.46it/s]Generating archetypes:  36%|███▌      | 3594/10000 [00:01<00:02, 2364.34it/s]Generating archetypes:  39%|███▉      | 3915/10000 [00:01<00:02, 2582.19it/s]Generating archetypes:  42%|████▏     | 4236/10000 [00:01<00:02, 2747.39it/s]Generating archetypes:  46%|████▋     | 4630/10000 [00:01<00:01, 2957.68it/s]Generating archetypes:  50%|█████     | 5010/10000 [00:01<00:01, 3095.86it/s]Generating archetypes:  54%|█████▎    | 5365/10000 [00:01<00:01, 3147.75it/s]Generating archetypes:  57%|█████▋    | 5696/10000 [00:01<00:01, 3160.80it/s]Generating archetypes:  61%|██████    | 6067/10000 [00:02<00:01, 3188.83it/s]Generating archetypes:  64%|██████▍   | 6387/10000 [00:02<00:01, 3179.98it/s]Generating archetypes:  67%|██████▋   | 6706/10000 [00:02<00:01, 3096.36it/s]Generating archetypes:  70%|███████   | 7017/10000 [00:02<00:00, 3012.04it/s]Generating archetypes:  73%|███████▎  | 7319/10000 [00:02<00:01, 2356.72it/s]Generating archetypes:  76%|███████▌  | 7621/10000 [00:02<00:00, 2510.86it/s]Generating archetypes:  79%|███████▉  | 7935/10000 [00:02<00:00, 2666.82it/s]Generating archetypes:  82%|████████▏ | 8230/10000 [00:02<00:00, 2739.00it/s]Generating archetypes:  85%|████████▌ | 8526/10000 [00:02<00:00, 2795.04it/s]Generating archetypes:  88%|████████▊ | 8815/10000 [00:03<00:00, 2793.93it/s]Generating archetypes:  91%|█████████ | 9101/10000 [00:03<00:00, 2799.66it/s]Generating archetypes:  94%|█████████▍| 9395/10000 [00:03<00:00, 2834.11it/s]Generating archetypes:  97%|█████████▋| 9690/10000 [00:03<00:00, 2859.80it/s]Generating archetypes: 100%|█████████▉| 9982/10000 [00:03<00:00, 2875.86it/s]Generating archetypes: 100%|██████████| 10000/10000 [00:03<00:00, 2845.73it/s]
+Generating archetypes:   0%|          | 0/10000 [00:00<?, ?it/s]Generating archetypes:   3%|▎         | 260/10000 [00:00<00:03, 2579.72it/s]Generating archetypes:   6%|▌         | 555/10000 [00:00<00:03, 2796.67it/s]Generating archetypes:   8%|▊         | 835/10000 [00:00<00:03, 2633.32it/s]Generating archetypes:  11%|█▏        | 1138/10000 [00:00<00:03, 2783.43it/s]Generating archetypes:  15%|█▌        | 1509/10000 [00:00<00:02, 2974.87it/s]Generating archetypes:  18%|█▊        | 1837/10000 [00:00<00:02, 3063.80it/s]Generating archetypes:  22%|██▏       | 2165/10000 [00:00<00:02, 3127.99it/s]Generating archetypes:  25%|██▍       | 2480/10000 [00:00<00:02, 3134.42it/s]Generating archetypes:  28%|██▊       | 2794/10000 [00:00<00:02, 3111.22it/s]Generating archetypes:  31%|███▏      | 3146/10000 [00:01<00:02, 3225.80it/s]Generating archetypes:  35%|███▍      | 3476/10000 [00:01<00:02, 3245.59it/s]Generating archetypes:  38%|███▊      | 3804/10000 [00:01<00:01, 3249.00it/s]Generating archetypes:  41%|████▏     | 4130/10000 [00:01<00:01, 3195.81it/s]Generating archetypes:  44%|████▍     | 4450/10000 [00:01<00:01, 3169.60it/s]Generating archetypes:  48%|████▊     | 4787/10000 [00:01<00:01, 3219.43it/s]Generating archetypes:  51%|█████▏    | 5125/10000 [00:01<00:01, 3264.68it/s]Generating archetypes:  55%|█████▍    | 5473/10000 [00:01<00:01, 3293.59it/s]Generating archetypes:  58%|█████▊    | 5803/10000 [00:01<00:01, 3213.68it/s]Generating archetypes:  62%|██████▏   | 6163/10000 [00:01<00:01, 3240.04it/s]Generating archetypes:  65%|██████▌   | 6543/10000 [00:02<00:01, 3302.70it/s]Generating archetypes:  69%|██████▉   | 6918/10000 [00:02<00:00, 3351.36it/s]Generating archetypes:  73%|███████▎  | 7254/10000 [00:02<00:00, 3118.76it/s]Generating archetypes:  76%|███████▌  | 7569/10000 [00:02<00:00, 2811.75it/s]Generating archetypes:  79%|███████▊  | 7857/10000 [00:02<00:00, 2775.79it/s]Generating archetypes:  82%|████████▏ | 8167/10000 [00:02<00:00, 2861.86it/s]Generating archetypes:  85%|████████▍ | 8457/10000 [00:02<00:00, 2870.03it/s]Generating archetypes:  87%|████████▋ | 8747/10000 [00:02<00:00, 2786.25it/s]Generating archetypes:  90%|█████████ | 9036/10000 [00:02<00:00, 2767.94it/s]Generating archetypes:  93%|█████████▎| 9332/10000 [00:03<00:00, 2817.12it/s]Generating archetypes:  97%|█████████▋| 9660/10000 [00:03<00:00, 2944.64it/s]Generating archetypes: 100%|█████████▉| 9967/10000 [00:03<00:00, 2976.71it/s]Generating archetypes: 100%|██████████| 10000/10000 [00:03<00:00, 3045.43it/s]
+Generating archetypes:   0%|          | 0/10000 [00:00<?, ?it/s]Generating archetypes:   3%|▎         | 297/10000 [00:00<00:03, 2941.24it/s]Generating archetypes:   6%|▌         | 592/10000 [00:00<00:04, 2245.91it/s]Generating archetypes:   9%|▉         | 914/10000 [00:00<00:03, 2617.35it/s]Generating archetypes:  12%|█▏        | 1244/10000 [00:00<00:03, 2860.67it/s]Generating archetypes:  15%|█▌        | 1540/10000 [00:00<00:02, 2883.36it/s]Generating archetypes:  18%|█▊        | 1835/10000 [00:00<00:02, 2874.71it/s]Generating archetypes:  22%|██▏       | 2166/10000 [00:00<00:02, 3004.80it/s]Generating archetypes:  25%|██▍       | 2470/10000 [00:00<00:02, 2987.36it/s]Generating archetypes:  28%|██▊       | 2771/10000 [00:00<00:02, 2963.09it/s]Generating archetypes:  31%|███       | 3076/10000 [00:01<00:02, 2981.97it/s]Generating archetypes:  34%|███▍      | 3398/10000 [00:01<00:02, 3045.76it/s]Generating archetypes:  37%|███▋      | 3714/10000 [00:01<00:02, 3078.28it/s]Generating archetypes:  40%|████      | 4026/10000 [00:01<00:01, 3085.58it/s]Generating archetypes:  43%|████▎     | 4346/10000 [00:01<00:01, 3111.02it/s]Generating archetypes:  47%|████▋     | 4696/10000 [00:01<00:01, 3135.84it/s]Generating archetypes:  50%|█████     | 5010/10000 [00:01<00:01, 2905.17it/s]Generating archetypes:  53%|█████▎    | 5304/10000 [00:01<00:02, 2337.67it/s]Generating archetypes:  56%|█████▋    | 5636/10000 [00:01<00:01, 2573.44it/s]Generating archetypes:  60%|█████▉    | 5972/10000 [00:02<00:01, 2775.26it/s]Generating archetypes:  63%|██████▎   | 6282/10000 [00:02<00:01, 2857.02it/s]Generating archetypes:  66%|██████▌   | 6598/10000 [00:02<00:01, 2939.06it/s]Generating archetypes:  69%|██████▉   | 6914/10000 [00:02<00:01, 2998.56it/s]Generating archetypes:  72%|███████▏  | 7242/10000 [00:02<00:00, 3078.80it/s]Generating archetypes:  76%|███████▌  | 7555/10000 [00:02<00:00, 3089.47it/s]Generating archetypes:  79%|███████▉  | 7881/10000 [00:02<00:00, 3131.70it/s]Generating archetypes:  82%|████████▏ | 8201/10000 [00:02<00:00, 3149.81it/s]Generating archetypes:  85%|████████▌ | 8518/10000 [00:02<00:00, 3135.79it/s]Generating archetypes:  88%|████████▊ | 8838/10000 [00:03<00:00, 3152.77it/s]Generating archetypes:  92%|█████████▏| 9177/10000 [00:03<00:00, 3214.53it/s]Generating archetypes:  95%|█████████▌| 9508/10000 [00:03<00:00, 3241.66it/s]Generating archetypes:  98%|█████████▊| 9834/10000 [00:03<00:00, 3245.92it/s]Generating archetypes: 100%|██████████| 10000/10000 [00:03<00:00, 2980.39it/s]
+Generating archetypes:   0%|          | 0/10000 [00:00<?, ?it/s]Generating archetypes:   3%|▎         | 293/10000 [00:00<00:03, 2909.08it/s]Generating archetypes:   6%|▌         | 619/10000 [00:00<00:03, 3102.82it/s]Generating archetypes:   9%|▉         | 933/10000 [00:00<00:02, 3116.61it/s]Generating archetypes:  13%|█▎        | 1254/10000 [00:00<00:02, 3153.23it/s]Generating archetypes:  16%|█▌        | 1570/10000 [00:00<00:02, 3152.85it/s]Generating archetypes:  19%|█▉        | 1886/10000 [00:00<00:02, 2869.15it/s]Generating archetypes:  22%|██▏       | 2178/10000 [00:00<00:02, 2607.37it/s]Generating archetypes:  25%|██▌       | 2517/10000 [00:00<00:02, 2823.97it/s]Generating archetypes:  29%|██▉       | 2907/10000 [00:00<00:02, 3024.26it/s]Generating archetypes:  32%|███▏      | 3229/10000 [00:01<00:02, 3075.58it/s]Generating archetypes:  36%|███▌      | 3568/10000 [00:01<00:02, 3165.85it/s]Generating archetypes:  39%|███▉      | 3890/10000 [00:01<00:01, 3172.56it/s]Generating archetypes:  42%|████▏     | 4210/10000 [00:01<00:01, 3161.02it/s]Generating archetypes:  46%|████▌     | 4559/10000 [00:01<00:01, 3256.91it/s]Generating archetypes:  49%|████▉     | 4886/10000 [00:01<00:01, 3235.32it/s]Generating archetypes:  53%|█████▎    | 5271/10000 [00:01<00:01, 3307.06it/s]Generating archetypes:  56%|█████▌    | 5602/10000 [00:01<00:01, 3175.22it/s]Generating archetypes:  59%|█████▉    | 5921/10000 [00:01<00:01, 2905.54it/s]Generating archetypes:  62%|██████▏   | 6216/10000 [00:02<00:01, 2872.28it/s]Generating archetypes:  65%|██████▌   | 6506/10000 [00:02<00:01, 2808.96it/s]Generating archetypes:  68%|██████▊   | 6789/10000 [00:02<00:01, 2804.33it/s]Generating archetypes:  71%|███████   | 7071/10000 [00:02<00:01, 2620.43it/s]Generating archetypes:  74%|███████▎  | 7372/10000 [00:02<00:00, 2724.85it/s]Generating archetypes:  77%|███████▋  | 7676/10000 [00:02<00:00, 2812.18it/s]Generating archetypes:  80%|███████▉  | 7960/10000 [00:02<00:00, 2805.08it/s]Generating archetypes:  83%|████████▎ | 8280/10000 [00:02<00:00, 2915.51it/s]Generating archetypes:  86%|████████▌ | 8588/10000 [00:02<00:00, 2963.26it/s]Generating archetypes:  89%|████████▉ | 8886/10000 [00:02<00:00, 2887.64it/s]Generating archetypes:  92%|█████████▏| 9176/10000 [00:03<00:00, 2796.69it/s]Generating archetypes:  95%|█████████▍| 9457/10000 [00:03<00:00, 2730.80it/s]Generating archetypes:  97%|█████████▋| 9732/10000 [00:03<00:00, 2711.65it/s]Generating archetypes: 100%|██████████| 10000/10000 [00:03<00:00, 2925.02it/s]
+Generating archetypes:   0%|          | 0/10000 [00:00<?, ?it/s]Generating archetypes:   2%|▏         | 178/10000 [00:00<00:05, 1764.53it/s]Generating archetypes:   5%|▍         | 479/10000 [00:00<00:03, 2493.76it/s]Generating archetypes:   8%|▊         | 800/10000 [00:00<00:03, 2819.22it/s]Generating archetypes:  11%|█         | 1117/10000 [00:00<00:03, 2953.46it/s]Generating archetypes:  14%|█▍        | 1425/10000 [00:00<00:02, 2989.52it/s]Generating archetypes:  17%|█▋        | 1725/10000 [00:00<00:03, 2628.96it/s]Generating archetypes:  20%|█▉        | 1995/10000 [00:00<00:03, 2558.74it/s]Generating archetypes:  23%|██▎       | 2256/10000 [00:00<00:03, 2416.48it/s]Generating archetypes:  25%|██▌       | 2502/10000 [00:00<00:03, 2290.80it/s]Generating archetypes:  27%|██▋       | 2735/10000 [00:01<00:03, 2237.51it/s]Generating archetypes:  30%|██▉       | 2997/10000 [00:01<00:02, 2338.78it/s]Generating archetypes:  33%|███▎      | 3282/10000 [00:01<00:02, 2481.29it/s]Generating archetypes:  36%|███▌      | 3571/10000 [00:01<00:02, 2595.52it/s]Generating archetypes:  39%|███▊      | 3871/10000 [00:01<00:02, 2708.09it/s]Generating archetypes:  41%|████▏     | 4147/10000 [00:01<00:02, 2722.58it/s]Generating archetypes:  45%|████▍     | 4452/10000 [00:01<00:01, 2816.49it/s]Generating archetypes:  48%|████▊     | 4751/10000 [00:01<00:01, 2861.15it/s]Generating archetypes:  50%|█████     | 5039/10000 [00:01<00:01, 2715.71it/s]Generating archetypes:  53%|█████▎    | 5313/10000 [00:02<00:01, 2682.40it/s]Generating archetypes:  56%|█████▌    | 5597/10000 [00:02<00:01, 2722.16it/s]Generating archetypes:  59%|█████▉    | 5884/10000 [00:02<00:01, 2764.85it/s]Generating archetypes:  62%|██████▏   | 6162/10000 [00:02<00:01, 2376.87it/s]Generating archetypes:  64%|██████▍   | 6446/10000 [00:02<00:01, 2445.00it/s]Generating archetypes:  68%|██████▊   | 6755/10000 [00:02<00:01, 2615.08it/s]Generating archetypes:  71%|███████   | 7099/10000 [00:02<00:01, 2838.78it/s]Generating archetypes:  75%|███████▍  | 7458/10000 [00:02<00:00, 2944.32it/s]Generating archetypes:  78%|███████▊  | 7794/10000 [00:02<00:00, 3058.92it/s]Generating archetypes:  81%|████████  | 8104/10000 [00:03<00:00, 3050.32it/s]Generating archetypes:  84%|████████▍ | 8412/10000 [00:03<00:00, 3001.75it/s]Generating archetypes:  87%|████████▋ | 8715/10000 [00:03<00:00, 2879.74it/s]Generating archetypes:  90%|█████████ | 9005/10000 [00:03<00:00, 2779.26it/s]Generating archetypes:  93%|█████████▎| 9349/10000 [00:03<00:00, 2959.11it/s]Generating archetypes:  97%|█████████▋| 9728/10000 [00:03<00:00, 3067.37it/s]Generating archetypes: 100%|██████████| 10000/10000 [00:03<00:00, 2736.57it/s]
+[ablation] 384s
+[cpt] 209s
+[baselines] 650s
+{'seed': 0, 'l3_retained_available': 14203, 'n_pooled': 10000, 'n_final': 9448, 'n_distinct': 9448, 'f1_grouped': 0.7652410532958173, 'l3_unknown_fraction': 0.5265666666666666, 'L1_exact_duplicates': 0, 'L2_exact_duplicates': 42, 'L3_exact_duplicates': 67, 'cross_layer_duplicates': 0, 'n_distinct_feature_vectors': 9446, 'test_copy_in_train_grouped': 0.0, 'test_featurecopy_in_train_grouped': 0.0, 'test_copy_in_train_random': 0.0, 'test_featurecopy_in_train_random': 0.0003527336860670194, 'n_signatures': 4597, 'train_signatures': 3217, 'test_signatures': 1380, 'n_train': 6636, 'n_test': 2812, 'n_classes_test': 14}
+{'seed': 1, 'l3_retained_available': 14264, 'n_pooled': 10000, 'n_final': 9455, 'n_distinct': 9455, 'f1_grouped': 0.7570984806379643, 'l3_unknown_fraction': 0.5245333333333333, 'L1_exact_duplicates': 0, 'L2_exact_duplicates': 46, 'L3_exact_duplicates': 73, 'cross_layer_duplicates': 0, 'n_distinct_feature_vectors': 9454, 'test_copy_in_train_grouped': 0.0, 'test_featurecopy_in_train_grouped': 0.0, 'test_copy_in_train_random': 0.0, 'test_featurecopy_in_train_random': 0.00035248501938667606, 'n_signatures': 4620, 'train_signatures': 3234, 'test_signatures': 1386, 'n_train': 6422, 'n_test': 3033, 'n_classes_test': 14}
+{'seed': 2, 'l3_retained_available': 14381, 'n_pooled': 10000, 'n_final': 9447, 'n_distinct': 9447, 'f1_grouped': 0.7568252669399467, 'l3_unknown_fraction': 0.5206333333333333, 'L1_exact_duplicates': 0, 'L2_exact_duplicates': 41, 'L3_exact_duplicates': 70, 'cross_layer_duplicates': 0, 'n_distinct_feature_vectors': 9444, 'test_copy_in_train_grouped': 0.0, 'test_featurecopy_in_train_grouped': 0.0, 'test_copy_in_train_random': 0.0, 'test_featurecopy_in_train_random': 0.0, 'n_signatures': 4618, 'train_signatures': 3232, 'test_signatures': 1386, 'n_train': 6572, 'n_test': 2875, 'n_classes_test': 14}
+{'seed': 3, 'l3_retained_available': 14380, 'n_pooled': 10000, 'n_final': 9498, 'n_distinct': 9498, 'f1_grouped': 0.7524176223720419, 'l3_unknown_fraction': 0.5206666666666667, 'L1_exact_duplicates': 0, 'L2_exact_duplicates': 41, 'L3_exact_duplicates': 68, 'cross_layer_duplicates': 0, 'n_distinct_feature_vectors': 9498, 'test_copy_in_train_grouped': 0.0, 'test_featurecopy_in_train_grouped': 0.0, 'test_copy_in_train_random': 0.0, 'test_featurecopy_in_train_random': 0.0, 'n_signatures': 4576, 'train_signatures': 3203, 'test_signatures': 1373, 'n_train': 6463, 'n_test': 3035, 'n_classes_test': 14}
+{'seed': 4, 'l3_retained_available': 14228, 'n_pooled': 10000, 'n_final': 9434, 'n_distinct': 9434, 'f1_grouped': 0.746284006210172, 'l3_unknown_fraction': 0.5257333333333334, 'L1_exact_duplicates': 0, 'L2_exact_duplicates': 50, 'L3_exact_duplicates': 69, 'cross_layer_duplicates': 0, 'n_distinct_feature_vectors': 9433, 'test_copy_in_train_grouped': 0.0, 'test_featurecopy_in_train_grouped': 0.0, 'test_copy_in_train_random': 0.0, 'test_featurecopy_in_train_random': 0.00035323207347227127, 'n_signatures': 4569, 'train_signatures': 3198, 'test_signatures': 1371, 'n_train': 6578, 'n_test': 2856, 'n_classes_test': 14}
+{'seed': 5, 'l3_retained_available': 14234, 'n_pooled': 10000, 'n_final': 9460, 'n_distinct': 9460, 'f1_grouped': 0.7680235118417496, 'l3_unknown_fraction': 0.5255333333333333, 'L1_exact_duplicates': 0, 'L2_exact_duplicates': 36, 'L3_exact_duplicates': 64, 'cross_layer_duplicates': 0, 'n_distinct_feature_vectors': 9460, 'test_copy_in_train_grouped': 0.0, 'test_featurecopy_in_train_grouped': 0.0, 'test_copy_in_train_random': 0.0, 'test_featurecopy_in_train_random': 0.0, 'n_signatures': 4577, 'train_signatures': 3203, 'test_signatures': 1374, 'n_train': 6609, 'n_test': 2851, 'n_classes_test': 14}
+{'seed': 6, 'l3_retained_available': 14191, 'n_pooled': 10000, 'n_final': 9408, 'n_distinct': 9408, 'f1_grouped': 0.7458396518191739, 'l3_unknown_fraction': 0.5269666666666667, 'L1_exact_duplicates': 0, 'L2_exact_duplicates': 51, 'L3_exact_duplicates': 74, 'cross_layer_duplicates': 0, 'n_distinct_feature_vectors': 9408, 'test_copy_in_train_grouped': 0.0, 'test_featurecopy_in_train_grouped': 0.0, 'test_copy_in_train_random': 0.0, 'test_featurecopy_in_train_random': 0.0, 'n_signatures': 4603, 'train_signatures': 3222, 'test_signatures': 1381, 'n_train': 6479, 'n_test': 2929, 'n_classes_test': 14}
+{'seed': 7, 'l3_retained_available': 14352, 'n_pooled': 10000, 'n_final': 9460, 'n_distinct': 9460, 'f1_grouped': 0.7504176837548951, 'l3_unknown_fraction': 0.5216, 'L1_exact_duplicates': 0, 'L2_exact_duplicates': 36, 'L3_exact_duplicates': 74, 'cross_layer_duplicates': 0, 'n_distinct_feature_vectors': 9460, 'test_copy_in_train_grouped': 0.0, 'test_featurecopy_in_train_grouped': 0.0, 'test_copy_in_train_random': 0.0, 'test_featurecopy_in_train_random': 0.0, 'n_signatures': 4626, 'train_signatures': 3238, 'test_signatures': 1388, 'n_train': 6717, 'n_test': 2743, 'n_classes_test': 14}
+{'seed': 8, 'l3_retained_available': 14457, 'n_pooled': 10000, 'n_final': 9424, 'n_distinct': 9424, 'f1_grouped': 0.7566897152267333, 'l3_unknown_fraction': 0.5181, 'L1_exact_duplicates': 0, 'L2_exact_duplicates': 47, 'L3_exact_duplicates': 78, 'cross_layer_duplicates': 0, 'n_distinct_feature_vectors': 9424, 'test_copy_in_train_grouped': 0.0, 'test_featurecopy_in_train_grouped': 0.0, 'test_copy_in_train_random': 0.0, 'test_featurecopy_in_train_random': 0.0, 'n_signatures': 4569, 'train_signatures': 3198, 'test_signatures': 1371, 'n_train': 6505, 'n_test': 2919, 'n_classes_test': 14}
+{'seed': 9, 'l3_retained_available': 14261, 'n_pooled': 10000, 'n_final': 9450, 'n_distinct': 9450, 'f1_grouped': 0.7424826582419415, 'l3_unknown_fraction': 0.5246333333333333, 'L1_exact_duplicates': 0, 'L2_exact_duplicates': 52, 'L3_exact_duplicates': 63, 'cross_layer_duplicates': 0, 'n_distinct_feature_vectors': 9447, 'test_copy_in_train_grouped': 0.0, 'test_featurecopy_in_train_grouped': 0.0, 'test_copy_in_train_random': 0.0, 'test_featurecopy_in_train_random': 0.0007054673721340388, 'n_signatures': 4552, 'train_signatures': 3186, 'test_signatures': 1366, 'n_train': 6685, 'n_test': 2765, 'n_classes_test': 14}
+{
+ "weights": [
+  0.2,
+  0.1,
+  0.7
+ ],
+ "summary": {
+  "l3_retained_available": {
+   "mean": 14295.1,
+   "sd": 90.50530985036796,
+   "ci_low": 14230.356401571526,
+   "ci_high": 14359.843598428475,
+   "n": 10
+  },
+  "n_pooled": {
+   "mean": 10000.0,
+   "sd": 0.0,
+   "ci_low": 10000.0,
+   "ci_high": 10000.0,
+   "n": 10
+  },
+  "n_final": {
+   "mean": 9448.4,
+   "sd": 24.065650948095204,
+   "ci_low": 9431.1844703976,
+   "ci_high": 9465.615529602399,
+   "n": 10
+  },
+  "n_distinct": {
+   "mean": 9448.4,
+   "sd": 24.065650948095204,
+   "ci_low": 9431.1844703976,
+   "ci_high": 9465.615529602399,
+   "n": 10
+  },
+  "f1_grouped": {
+   "mean": 0.7541319650340437,
+   "sd": 0.008311820310230273,
+   "ci_low": 0.7481860469739332,
+   "ci_high": 0.7600778830941541,
+   "n": 10
+  },
+  "l3_unknown_fraction": {
+   "mean": 0.5234966666666667,
+   "sd": 0.0030168436616789312,
+   "ci_low": 0.5213385467190509,
+   "ci_high": 0.5256547866142826,
+   "n": 10
+  },
+  "L1_exact_duplicates": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "n": 10
+  },
+  "L2_exact_duplicates": {
+   "mean": 44.2,
+   "sd": 5.884065110297661,
+   "ci_low": 39.99079338816753,
+   "ci_high": 48.409206611832474,
+   "n": 10
+  },
+  "L3_exact_duplicates": {
+   "mean": 70.0,
+   "sd": 4.760952285695233,
+   "ci_low": 66.5942199034311,
+   "ci_high": 73.4057800965689,
+   "n": 10
+  },
+  "cross_layer_duplicates": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "n": 10
+  },
+  "n_distinct_feature_vectors": {
+   "mean": 9447.4,
+   "sd": 24.13480658486595,
+   "ci_low": 9430.13499943525,
+   "ci_high": 9464.66500056475,
+   "n": 10
+  },
+  "test_copy_in_train_grouped": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "n": 10
+  },
+  "test_featurecopy_in_train_grouped": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "n": 10
+  },
+  "test_copy_in_train_random": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "n": 10
+  },
+  "test_featurecopy_in_train_random": {
+   "mean": 0.00017639181510600057,
+   "sd": 0.00024944006821719353,
+   "ci_low": -2.046860318962514e-06,
+   "ci_high": 0.00035483049053096366,
+   "n": 10
+  },
+  "n_signatures": {
+   "mean": 4590.7,
+   "sd": 25.569295823093935,
+   "ci_low": 4572.4088276521425,
+   "ci_high": 4608.991172347857,
+   "n": 10
+  },
+  "train_signatures": {
+   "mean": 3213.1,
+   "sd": 17.95952238909611,
+   "ci_low": 3200.2525316310252,
+   "ci_high": 3225.9474683689746,
+   "n": 10
+  },
+  "test_signatures": {
+   "mean": 1377.6,
+   "sd": 7.618690467819548,
+   "ci_low": 1372.1499171593923,
+   "ci_high": 1383.0500828406075,
+   "n": 10
+  },
+  "n_train": {
+   "mean": 6566.6,
+   "sd": 98.04896735815221,
+   "ci_low": 6496.459994077054,
+   "ci_high": 6636.740005922947,
+   "n": 10
+  },
+  "n_test": {
+   "mean": 2881.8,
+   "sd": 99.65696719803945,
+   "ci_low": 2810.5097002867906,
+   "ci_high": 2953.09029971321,
+   "n": 10
+  },
+  "n_classes_test": {
+   "mean": 14.0,
+   "sd": 0.0,
+   "ci_low": 14.0,
+   "ci_high": 14.0,
+   "n": 10
+  }
+ },
+ "per_class_f1_mean": {
+  "bppv_pc": 0.9948824638736422,
+  "cardiovascular": 0.11918502415150214,
+  "cervicogenic": 0.8482196095928695,
+  "labyrinthitis": 0.9890393135189214,
+  "medication_induced": 0.432251410656758,
+  "menieres": 0.7231702554444561,
+  "ms": 0.782519830849697,
+  "orthostatic_hod": 0.2939357581381339,
+  "other": 0.7276236574117954,
+  "pppd": 0.9390919163833804,
+  "stroke": 0.9941171472559072,
+  "tia": 0.9195539637456385,
+  "vestibular_migraine": 0.8031475052884314,
+  "vestibular_neuritis": 0.991109654165476
+ },
+ "mean_records_per_class_by_layer": {
+  "bppv_pc": {
+   "L1": 140.6,
+   "L2": 99.1,
+   "L3": 350.2
+  },
+  "cardiovascular": {
+   "L1": 139.9,
+   "L2": 0.0,
+   "L3": 0.0
+  },
+  "cervicogenic": {
+   "L1": 141.9,
+   "L2": 12.7,
+   "L3": 866.8
+  },
+  "labyrinthitis": {
+   "L1": 142.0,
+   "L2": 0.0,
+   "L3": 55.4
+  },
+  "medication_induced": {
+   "L1": 148.8,
+   "L2": 0.0,
+   "L3": 0.0
+  },
+  "menieres": {
+   "L1": 146.3,
+   "L2": 0.0,
+   "L3": 741.0
+  },
+  "ms": {
+   "L1": 141.7,
+   "L2": 0.0,
+   "L3": 737.1
+  },
+  "orthostatic_hod": {
+   "L1": 144.8,
+   "L2": 0.0,
+   "L3": 0.0
+  },
+  "other": {
+   "L1": 129.6,
+   "L2": 347.0,
+   "L3": 630.2
+  },
+  "pppd": {
+   "L1": 139.9,
+   "L2": 5.0,
+   "L3": 111.0
+  },
+  "stroke": {
+   "L1": 145.4,
+   "L2": 151.1,
+   "L3": 894.6
+  },
+  "tia": {
+   "L1": 147.0,
+   "L2": 0.0,
+   "L3": 1687.8
+  },
+  "vestibular_migraine": {
+   "L1": 145.7,
+   "L2": 25.0,
+   "L3": 556.2
+  },
+  "vestibular_neuritis": {
+   "L1": 146.4,
+   "L2": 17.6,
+   "L3": 160.6
+  }
+ },
+ "seed0_test_records_per_class": {
+  "tia": 606,
+  "other": 348,
+  "stroke": 294,
+  "ms": 292,
+  "cervicogenic": 266,
+  "menieres": 232,
+  "vestibular_migraine": 222,
+  "bppv_pc": 216,
+  "vestibular_neuritis": 71,
+  "labyrinthitis": 70,
+  "pppd": 67,
+  "medication_induced": 45,
+  "orthostatic_hod": 42,
+  "cardiovascular": 41
+ }
+}
+                                    0         1            2                  3
+cohort                     C1_L1_only  C2_L1+L2  C3_selected  C4_L1+L2+L3_equal
+n_seeds                            10        10           10                 10
+w1                                1.0       0.5          0.2                1.0
+w2                                0.0       0.5          0.1                1.0
+w3                                0.0       0.0          0.7                1.0
+macro_f1                       0.6704    0.6896       0.7541             0.7229
+roc_auc_macro_ovr              0.9438    0.9647       0.9804               0.97
+balanced_accuracy              0.6913    0.7007       0.7557             0.7292
+conformance_pre_filter            1.0     0.828       0.9448             0.8753
+n_final                       10000.0    8280.5       9448.4             8752.6
+mean_kl                        0.0002      0.02       0.0855              0.046
+mean_js                        0.0001    0.0052       0.0192             0.0112
+mean_wasserstein_std           0.0102    0.1238       0.2629             0.1901
+n_features                       21.0      21.0         21.0               21.0
+n_classes_present                14.0      14.0         14.0               14.0
+n_classes_ge_min                 14.0      14.0         14.0               14.0
+normalised_entropy             0.9998    0.9151       0.8981             0.9265
+min_class_count                 673.2     331.9        134.7              225.1
+macro_f1_sd                    0.0067     0.011       0.0083             0.0114
+mean_kl_sd                        0.0    0.0004        0.001             0.0005
+mean_js_sd                        0.0    0.0001       0.0002             0.0001
+conformance_pre_filter_sd         0.0    0.0032       0.0024             0.0024
+9448 9448 []
+{'n': 500, 't_generate_s': 4.5366203000003225, 't_pool_s': 0.023117699999602337, 't_validate_s': 0.0049426000005041715, 't_total_s': 4.564680600000429, 'peak_mb': 468.44140625, 'baseline_mb': 248.12890625, 'n_final': 467, 'rep': 0}
+{'n': 500, 't_generate_s': 5.036923199999364, 't_pool_s': 0.013394200000220735, 't_validate_s': 0.00813780000044062, 't_total_s': 5.058455200000026, 'peak_mb': 468.73046875, 'baseline_mb': 248.015625, 'n_final': 467, 'rep': 1}
+{'n': 500, 't_generate_s': 4.72063259999959, 't_pool_s': 0.009201600000778853, 't_validate_s': 0.006509999999252614, 't_total_s': 4.736344199999621, 'peak_mb': 471.39453125, 'baseline_mb': 248.65234375, 'n_final': 467, 'rep': 2}
+{'n': 1000, 't_generate_s': 8.476677199999358, 't_pool_s': 0.010848700000678946, 't_validate_s': 0.005495599999449041, 't_total_s': 8.493021499999486, 'peak_mb': 469.33984375, 'baseline_mb': 248.09375, 'n_final': 947, 'rep': 0}
+{'n': 1000, 't_generate_s': 8.857304800000747, 't_pool_s': 0.01188949999959732, 't_validate_s': 0.005261199999949895, 't_total_s': 8.874455500000295, 'peak_mb': 472.375, 'baseline_mb': 248.16015625, 'n_final': 947, 'rep': 1}
+{'n': 1000, 't_generate_s': 8.02799640000012, 't_pool_s': 0.012212100000397186, 't_validate_s': 0.006315699999504432, 't_total_s': 8.046524200000022, 'peak_mb': 471.99609375, 'baseline_mb': 248.84375, 'n_final': 947, 'rep': 2}
+{'n': 2000, 't_generate_s': 16.70187310000074, 't_pool_s': 0.016484899999340996, 't_validate_s': 0.00703350000003411, 't_total_s': 16.725391500000114, 'peak_mb': 471.1484375, 'baseline_mb': 248.140625, 'n_final': 1890, 'rep': 0}
+{'n': 2000, 't_generate_s': 16.003933299999517, 't_pool_s': 0.01890480000020034, 't_validate_s': 0.009631599999920581, 't_total_s': 16.032469699999638, 'peak_mb': 470.71484375, 'baseline_mb': 248.5234375, 'n_final': 1890, 'rep': 1}
+{'n': 2000, 't_generate_s': 15.543631100000312, 't_pool_s': 0.016732000000047265, 't_validate_s': 0.006666700000096171, 't_total_s': 15.567029800000455, 'peak_mb': 468.29296875, 'baseline_mb': 247.86328125, 'n_final': 1890, 'rep': 2}
+{'n': 5000, 't_generate_s': 37.02613260000089, 't_pool_s': 0.026141899999856832, 't_validate_s': 0.01186619999953109, 't_total_s': 37.06414070000028, 'peak_mb': 689.56640625, 'baseline_mb': 248.31640625, 'n_final': 4718, 'rep': 0}
+{'n': 5000, 't_generate_s': 39.69609750000018, 't_pool_s': 0.029430499999762105, 't_validate_s': 0.012228700000378012, 't_total_s': 39.73775670000032, 'peak_mb': 688.9453125, 'baseline_mb': 247.97265625, 'n_final': 4718, 'rep': 1}
+{'n': 5000, 't_generate_s': 40.5718296999994, 't_pool_s': 0.03445220000048721, 't_validate_s': 0.01423629999953846, 't_total_s': 40.620518199999424, 'peak_mb': 689.4453125, 'baseline_mb': 248.55859375, 'n_final': 4718, 'rep': 2}
+{'n': 10000, 't_generate_s': 83.0500035999994, 't_pool_s': 0.05153920000066137, 't_validate_s': 0.024459599999318016, 't_total_s': 83.12600239999938, 'peak_mb': 1060.07421875, 'baseline_mb': 248.38671875, 'n_final': 9412, 'rep': 0}
+{'n': 10000, 't_generate_s': 77.25342150000051, 't_pool_s': 0.05202689999987342, 't_validate_s': 0.022836399999505375, 't_total_s': 77.32828479999989, 'peak_mb': 1060.21484375, 'baseline_mb': 248.31640625, 'n_final': 9412, 'rep': 1}
+{'n': 10000, 't_generate_s': 80.59607790000064, 't_pool_s': 0.08082259999991948, 't_validate_s': 0.032771000000138883, 't_total_s': 80.7096715000007, 'peak_mb': 1059.921875, 'baseline_mb': 248.30859375, 'n_final': 9412, 'rep': 2}
+       n  t_total_s  t_total_sd  ...   peak_mb  baseline_mb  n_final
+0    500      4.786       0.251  ...   469.522      248.266    467.0
+1   1000      8.471       0.414  ...   471.237      248.366    947.0
+2   2000     16.108       0.583  ...   470.052      248.176   1890.0
+3   5000     39.141       1.852  ...   689.319      248.283   4718.0
+4  10000     80.388       2.912  ...  1060.070      248.337   9412.0
+
+[5 rows x 9 columns]
+0.9446054623088465 0.9984557104647055
+figures written to D:\PhD-NU\Manuscript\GitHub\SynDX\results\revision_noresample\figures
+EXIT 0

@@ -15,13 +15,13 @@ import pandas as pd  # noqa: E402
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-RES = ROOT / "results" / "revision"
+RES = ROOT / "results" / "revision_noresample"
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else RES / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.titlesize": 9,
-                     "axes.labelsize": 8, "legend.fontsize": 7, "xtick.labelsize": 7,
-                     "ytick.labelsize": 7, "axes.spines.top": False, "axes.spines.right": False,
+plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "pdf.fonttype": 42, "font.size": 8, "axes.titlesize": 9,
+                     "axes.labelsize": 8, "legend.fontsize": 7.5, "xtick.labelsize": 7.5,
+                     "ytick.labelsize": 7.5, "axes.spines.top": False, "axes.spines.right": False,
                      "savefig.dpi": 300})
 C = {"blue": "#2b6cb0", "orange": "#dd6b20", "green": "#2f855a", "grey": "#718096",
      "red": "#c53030", "purple": "#6b46c1"}
@@ -44,30 +44,30 @@ def save(fig, name):
 
 # Fig 1: architecture -------------------------------------------------------
 def fig_architecture():
-    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    fig, ax = plt.subplots(figsize=(6.4, 3.8))
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 50)
     ax.axis("off")
 
     def box(x, y, w, h, text, fc):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4", fc=fc, ec="#2d3748", lw=0.8))
-        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=6)
+        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=7.5)
 
     def arrow(x0, y0, x1, y1):
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="->", lw=0.8, color="#2d3748"))
 
     box(1, 34, 21, 13, "Diagnostic criteria\n(B\u00e1r\u00e1ny, HINTS,\nTiTrATE) and\nrules of our own", "#edf2f7")
-    box(1, 17, 21, 11, "Constraint set v2\n17 rules, each with\nsource and source type", "#e2e8f0")
+    box(1, 15, 21, 13, "Constraint set\n17 rules, each with\nsource and\nsource type", "#e2e8f0")
     arrow(11.5, 33.5, 11.5, 28.5)
     box(28, 36, 22, 11, "Layer 1\nSampler over the\nenumerated cells", "#bee3f8")
-    box(28, 21, 22, 11, "Layer 2\nProbabilistic sampler\n(selected weight 0)", "#c6f6d5")
+    box(28, 21, 22, 11, "Layer 2\nProbabilistic sampler\n(selected weight 0.1)", "#c6f6d5")
     box(28, 6, 22, 11, "Layer 3\nRule-based system\n(12 named rules)", "#fefcbf")
     for y in (41.5, 26.5, 11.5):
         arrow(22.5, 22.5, 27.5, y)
     box(55, 21, 20, 11, "Weighted pooling\n(weights from a\nmulti-objective grid)", "#fed7e2")
     for y in (41.5, 26.5, 11.5):
         arrow(50.5, y, 54.5, 26.5)
-    box(80, 21, 19, 11, "Validator filter\n(same constraint set);\nfinal cohort", "#e9d8fd")
+    box(80, 20, 19, 13, "Validator filter\n(same\nconstraint set);\nfinal cohort", "#e9d8fd")
     arrow(75.5, 26.5, 79.5, 26.5)
     box(80, 4, 19, 11, "Pre-specified\ncounterfactual\nconformance tests", "#feebc8")
     arrow(89.5, 20.5, 89.5, 15.5)
@@ -83,7 +83,7 @@ def fig_enumeration():
     ax.set_xscale("log")
     ax.set_xlabel("Admissible cells (log scale)")
     for i, v in enumerate(per.values):
-        ax.text(v * 1.08, i, f"{v:,}", va="center", fontsize=6)
+        ax.text(v * 1.08, i, f"{v:,}", va="center", fontsize=7.5)
     fig.tight_layout()
     save(fig, "fig2_enumeration")
 
@@ -98,7 +98,7 @@ def fig_conformance():
     fig, ax = plt.subplots(figsize=(4.8, 2.6))
     bars = ax.bar(labels, m, color=[C["blue"], C["green"], C["orange"], C["grey"], C["purple"]])
     for b, v in zip(bars, m):
-        ax.text(b.get_x() + b.get_width() / 2, v + 1, f"{v:.1f}", ha="center", fontsize=6)
+        ax.text(b.get_x() + b.get_width() / 2, v + 1, f"{v:.1f}", ha="center", fontsize=7.5)
     ax.set_ylabel("Records admissible before filtering (%)")
     ax.set_ylim(0, 110)
     fig.tight_layout()
@@ -139,13 +139,14 @@ def fig_ablation():
     lab = ["Selected", "Selected, no filter", "F1-only weights", "Equal pool", "Concatenation",
            "Layer 1 only", "Layer 2 only", "Layer 3 only"]
     fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.9))
-    for k, (metric, title) in enumerate((("macro_f1", "a  Macro-F1"), ("normalised_entropy", "b  Diagnostic entropy"),
-                                         ("n_classes_ge_min", "c  Classes with ≥30 records"))):
+    for k, (metric, title) in enumerate((("macro_f1", "Macro-F1"), ("normalised_entropy", "Diagnostic entropy"),
+                                         ("n_classes_ge_min", "Classes with ≥30 records"))):
         mean = [fus[o][metric]["mean"] for o in order]
         err = [[fus[o][metric]["mean"] - fus[o][metric]["ci_low"] for o in order],
                [fus[o][metric]["ci_high"] - fus[o][metric]["mean"] for o in order]]
         ax[k].barh(lab, mean, xerr=err, color=[C["purple"]] + [C["grey"]] * 7, capsize=1.5)
-        ax[k].set_title(title, loc="left")
+        ax[k].set_xlabel(title)
+        ax[k].set_title("abc"[k], loc="left", fontweight="bold")
         ax[k].invert_yaxis()
         if k:
             ax[k].set_yticklabels([])
@@ -206,7 +207,7 @@ def fig_tests_baselines():
     for _, r in b.iterrows():
         ax[1].annotate(r["label"], (r["conformance"] * 100, r["train_generated_test_reference_macro_f1"]),
                        fontsize=5.5, xytext=(3, 2), textcoords="offset points")
-    ax[1].set_xlabel("Records admissible under v2 (%)")
+    ax[1].set_xlabel("Records admissible under the constraints (%)")
     ax[1].set_ylabel("Macro-F1, trained on generated,\ntested on reference cohort")
     ax[1].set_title("b  Data-driven generators", loc="left")
     fig.tight_layout()

@@ -1,0 +1,47 @@
+{
+  "constraint_set": "v2 (published-criteria derived)",
+  "n_dimensions": 15,
+  "dimension_sizes": {
+    "diagnosis": 14,
+    "timing": 3,
+    "trigger": 7,
+    "hit_abnormal": 2,
+    "nystagmus": 4,
+    "skew": 2,
+    "dix_positive": 2,
+    "neuro": 2,
+    "age_band": 3,
+    "htn": 2,
+    "cvd": 2,
+    "hearing": 2,
+    "migraine": 2,
+    "duration_band": 7,
+    "sbp_band": 2
+  },
+  "total_cells": 12644352,
+  "valid_cells": 924704,
+  "valid_fraction": 0.07313178247489471,
+  "valid_cells_per_diagnosis": {
+    "stroke": 7680,
+    "tia": 28160,
+    "ms": 143360,
+    "bppv_pc": 384,
+    "vestibular_neuritis": 1344,
+    "labyrinthitis": 1344,
+    "menieres": 21504,
+    "vestibular_migraine": 16128,
+    "pppd": 288,
+    "orthostatic_hod": 24576,
+    "cardiovascular": 286720,
+    "medication_induced": 43008,
+    "cervicogenic": 6144,
+    "other": 344064
+  },
+  "valid_timing_trigger_diagnosis_triples": 124,
+  "v1_comparison": {
+    "total_cells": 6967296,
+    "valid_cells": 3232128,
+    "n_diagnoses": 16,
+    "note": "legacy constraint set, sensitivity comparison only"
+  }
+}

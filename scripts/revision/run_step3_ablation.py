@@ -16,7 +16,7 @@ N = 10000
 g = json.loads((OUT / "grid.json").read_text())
 w_sel = g["selected_weights"]
 COH = {"C1_L1_only": [1, 0, 0], "C2_L1+L2": [.5, .5, 0],
-       "C3_L1+L3_full_selected": w_sel, "C4_L1+L2+L3_equal": [1, 1, 1]}
+       "C3_selected": w_sel, "C4_L1+L2+L3_equal": [1, 1, 1]}
 ref = P.build_layer1_v2(N, 999, "diversity")
 rows = []
 for s in range(10):
@@ -39,6 +39,6 @@ sd = df.groupby("cohort")[["macro_f1", "mean_kl", "mean_js", "conformance_pre_fi
 out = agg.join(sd).reset_index()
 out.to_csv(OUT / "ablation_four_cohorts.csv", index=False)
 (OUT / "ablation_four_cohorts.json").write_text(json.dumps({
-    "note": "v2 pipeline, 10 seeds, grouped split. L2 weight in selected config = 0, so C3 is an L1+L3 pool; Bayesian layer only contributes in C2/C4. Pooling = proportional mixture, not learned fusion.",
+    "note": "v2 pipeline, no resampling, 10 seeds, grouped split. C3 uses the selected weights of grid.json. Pooling = proportional mixture, not learned fusion.",
     "selected_weights": w_sel, "summary": out.to_dict("records")}, indent=2, default=float))
 print(out.round(4).T)

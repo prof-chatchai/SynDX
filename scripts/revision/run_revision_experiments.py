@@ -61,6 +61,11 @@ def layers(seed, mode="diversity", legacy=False):
     return _layer_cache[key]
 
 
+def L3_CONCAT(L):
+    """Concatenation keeps its original definition: what 10,000 generated records per layer yield."""
+    return int(round(len(L["L3"]) / P.L3_OVERSAMPLE))
+
+
 def reference():
     return P.build_layer1_v2(N_LAYER, REFERENCE_SEED, "diversity")
 
@@ -182,7 +187,7 @@ def run_ablation():
                          "balanced_accuracy": ev["balanced_accuracy"],
                          "conformance_pre_filter": rep["admissible_rate"],
                          **P.fidelity(ref, final), **P.coverage(final), "n_final": len(final)})
-        conc = P.concatenate([L["L1"], L["L2"], L["L3"]], s)
+        conc = P.concatenate([L["L1"].iloc[:N_LAYER], L["L2"].iloc[:N_LAYER], L["L3"].iloc[:L3_CONCAT(L)]], s)
         final, rep = P.final_cohort(conc)
         ev = P.evaluate(final, s, grouped=True)
         rows.append({"seed": s, "strategy": "concatenation", "macro_f1": ev["macro_f1"],
@@ -208,7 +213,7 @@ def run_ablation():
     drows = []
     for s in SEEDS:
         for mode in ("diversity", "proportional"):
-            l1 = P.build_layer1_v2(N_LAYER, s, mode)
+            l1 = P.build_layer1_v2(int(round(P.L12_OVERSAMPLE * N_LAYER)), s, mode)
             c = l1["diagnosis"].value_counts().reindex(cv.DIAGNOSES).fillna(0)
             L = dict(layers(s))
             L["L1"] = l1
@@ -372,8 +377,8 @@ def run_cpt():
     ev0_eq = P.evaluate(final_eq, 0, grouped=True)
     save("cpt", {"method": "Dirichlet perturbation of every probability vector in Layer 2 "
                            "(concentration kappa * p); scalar probabilities not perturbed",
-                 "note": "selected weights give Layer 2 zero weight, so the equal-weight cohort "
-                         "is the informative comparison",
+                 "note": "selected weights give Layer 2 a small share; the equal-weight cohort "
+                         "shows a larger share",
                  "nominal": {"l2_admissible_rate": nrep["admissible_rate"],
                              "fused_macro_f1": ev0["macro_f1"],
                              "equal_conformance_pre_filter": frep_eq["admissible_rate"],
@@ -581,9 +586,9 @@ def run_export():
     _, final, rep = cohort(layers(0), w, 0)
     out = final.copy()
     out.insert(0, "case_id", [f"SYNDX-{i + 1:06d}" for i in range(len(out))])
-    path = P.ROOT / "results" / "final_cohort.csv"
+    path = OUT / "final_cohort.csv"
     out.to_csv(path, index=False)
-    save("export", {"path": "results/final_cohort.csv", "n": len(out), "seed": 0, "weights": w,
+    save("export", {"path": "results/revision_noresample/final_cohort.csv", "n": len(out), "seed": 0, "weights": w,
                     "size_bytes": path.stat().st_size,
                     "class_counts": out["diagnosis"].value_counts().to_dict()})
 
