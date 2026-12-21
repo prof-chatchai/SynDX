@@ -51,28 +51,26 @@ def fig_architecture():
 
     def box(x, y, w, h, text, fc):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4", fc=fc, ec="#2d3748", lw=0.8))
-        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=7)
+        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=6)
 
     def arrow(x0, y0, x1, y1):
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="->", lw=0.8, color="#2d3748"))
 
-    box(1, 36, 22, 11, "Published diagnostic\ncriteria (Bárány, HINTS,\nMcDonald) + TiTrATE", "#edf2f7")
-    box(1, 20, 22, 11, "Constraint set v2\n17 constraints with\nsource-level provenance", "#e2e8f0")
-    arrow(12, 36, 12, 31.5)
-    box(30, 36, 20, 11, "Layer 1\nEnumeration of the\ndiscretised space;\ndiversity sampling", "#bee3f8")
-    box(30, 21, 20, 11, "Layer 2\nProbabilistic\n(Bayesian-style) sampler", "#c6f6d5")
-    box(30, 6, 20, 11, "Layer 3\nRule-based expert\nsystem (12 named rules)", "#fefcbf")
+    box(1, 34, 21, 13, "Diagnostic criteria\n(B\u00e1r\u00e1ny, HINTS,\nTiTrATE) and\nrules of our own", "#edf2f7")
+    box(1, 17, 21, 11, "Constraint set v2\n17 rules, each with\nsource and source type", "#e2e8f0")
+    arrow(11.5, 33.5, 11.5, 28.5)
+    box(28, 36, 22, 11, "Layer 1\nSampler over the\nenumerated cells", "#bee3f8")
+    box(28, 21, 22, 11, "Layer 2\nProbabilistic sampler\n(selected weight 0)", "#c6f6d5")
+    box(28, 6, 22, 11, "Layer 3\nRule-based system\n(12 named rules)", "#fefcbf")
     for y in (41.5, 26.5, 11.5):
-        arrow(23.5, 25.5, 29.5, y)
-    box(56, 21, 18, 11, "Weighted proportional\npooling (weights from\nmulti-objective grid)", "#fed7e2")
+        arrow(22.5, 22.5, 27.5, y)
+    box(55, 21, 20, 11, "Weighted pooling\n(weights from a\nmulti-objective grid)", "#fed7e2")
     for y in (41.5, 26.5, 11.5):
-        arrow(50.5, y, 55.5, 26.5)
-    box(79, 30, 20, 11, "Layer 4\nProvenance + post-fusion\nconformance filter", "#e9d8fd")
-    box(79, 12, 20, 11, "Layer 5\nPre-registered\ncounterfactual\nconformance tests", "#feebc8")
-    arrow(74.5, 26.5, 78.5, 35.5)
-    arrow(89, 29.5, 89, 23.5)
-    ax.text(89, 4, "Final cohort", ha="center", fontsize=7, weight="bold")
-    arrow(89, 11.5, 89, 6)
+        arrow(50.5, y, 54.5, 26.5)
+    box(80, 21, 19, 11, "Validator filter\n(same constraint set);\nfinal cohort", "#e9d8fd")
+    arrow(75.5, 26.5, 79.5, 26.5)
+    box(80, 4, 19, 11, "Pre-specified\ncounterfactual\nconformance tests", "#feebc8")
+    arrow(89.5, 20.5, 89.5, 15.5)
     save(fig, "fig1_architecture")
 
 
@@ -80,24 +78,12 @@ def fig_architecture():
 def fig_enumeration():
     e = j("enumeration_v2")
     per = pd.Series(e["valid_cells_per_diagnosis"]).sort_values()
-    fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw={"width_ratios": [2.2, 1]})
-    ax[0].barh([DXLAB[k] for k in per.index], per.values, color=C["blue"])
-    ax[0].set_xscale("log")
-    ax[0].set_xlabel("Admissible cells (log scale)")
-    ax[0].set_title("a  Admissible cells per diagnosis (v2)", loc="left")
+    fig, ax = plt.subplots(figsize=(5.2, 3.0))
+    ax.barh([DXLAB[k] for k in per.index], per.values, color=C["blue"])
+    ax.set_xscale("log")
+    ax.set_xlabel("Admissible cells (log scale)")
     for i, v in enumerate(per.values):
-        ax[0].text(v * 1.08, i, f"{v:,}", va="center", fontsize=6)
-    tot = [e["v1_comparison"]["total_cells"], e["total_cells"]]
-    val = [e["v1_comparison"]["valid_cells"], e["valid_cells"]]
-    x = np.arange(2)
-    ax[1].bar(x - 0.2, np.array(tot) / 1e6, 0.4, color=C["grey"], label="All cells")
-    ax[1].bar(x + 0.2, np.array(val) / 1e6, 0.4, color=C["blue"], label="Admissible")
-    ax[1].set_xticks(x, ["Legacy (v1)", "Criteria (v2)"])
-    ax[1].set_ylabel("Cells (millions)")
-    ax[1].set_title("b  Constraint sets", loc="left")
-    for xi, t, v in zip(x, tot, val):
-        ax[1].text(xi + 0.2, v / 1e6 + 0.2, f"{100 * v / t:.1f}%", ha="center", fontsize=6)
-    ax[1].legend(frameon=False)
+        ax.text(v * 1.08, i, f"{v:,}", va="center", fontsize=6)
     fig.tight_layout()
     save(fig, "fig2_enumeration")
 
@@ -109,21 +95,12 @@ def fig_conformance():
     names = ["L1_only", "L2_only", "L3_only", "equal_pooling", "selected_pooling"]
     labels = ["Layer 1", "Layer 2", "Layer 3", "Equal pool", "Selected pool"]
     m = [fus[n]["conformance_pre_filter"]["mean"] * 100 for n in names]
-    leg = a["legacy_l1_sensitivity"]["legacy_l1_admissible_under_v2"]["mean"] * 100
-    fig, ax = plt.subplots(1, 2, figsize=(7.2, 2.8))
-    bars = ax[0].bar(labels + ["Legacy L1"], m + [leg],
-                     color=[C["blue"], C["green"], C["orange"], C["grey"], C["purple"], C["red"]])
-    for b, v in zip(bars, m + [leg]):
-        ax[0].text(b.get_x() + b.get_width() / 2, v + 1, f"{v:.1f}", ha="center", fontsize=6)
-    ax[0].set_ylabel("Records admissible under v2 (%)")
-    ax[0].set_ylim(0, 110)
-    ax[0].set_title("a  Conformance before the filter", loc="left")
-    ax[0].tick_params(axis="x", rotation=30)
-    viol = pd.Series(a["legacy_l1_mean_violation_rate"]) * 100
-    viol = viol[viol > 0].sort_values()
-    ax[1].barh(viol.index, viol.values, color=C["red"])
-    ax[1].set_xlabel("Violation rate (%)")
-    ax[1].set_title("b  Legacy Layer 1 violations by constraint", loc="left")
+    fig, ax = plt.subplots(figsize=(4.8, 2.6))
+    bars = ax.bar(labels, m, color=[C["blue"], C["green"], C["orange"], C["grey"], C["purple"]])
+    for b, v in zip(bars, m):
+        ax.text(b.get_x() + b.get_width() / 2, v + 1, f"{v:.1f}", ha="center", fontsize=6)
+    ax.set_ylabel("Records admissible before filtering (%)")
+    ax.set_ylim(0, 110)
     fig.tight_layout()
     save(fig, "fig3_conformance")
 

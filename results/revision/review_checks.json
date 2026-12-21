@@ -1,0 +1,397 @@
+{
+  "summary": {
+    "l3_retained_available": {
+      "mean": 4774.8,
+      "sd": 76.26969690949785,
+      "ci_low": 4720.239945599502,
+      "ci_high": 4829.3600544004985,
+      "n": 10
+    },
+    "l3_quota": {
+      "mean": 7000.0,
+      "sd": 0.0,
+      "ci_low": 7000.0,
+      "ci_high": 7000.0,
+      "n": 10
+    },
+    "n_final": {
+      "mean": 9797.5,
+      "sd": 19.806003579161995,
+      "ci_low": 9783.331638559966,
+      "ci_high": 9811.668361440034,
+      "n": 10
+    },
+    "n_distinct": {
+      "mean": 6560.6,
+      "sd": 43.22345042528033,
+      "ci_low": 6529.679806238395,
+      "ci_high": 6591.520193761606,
+      "n": 10
+    },
+    "n_l3_final": {
+      "mean": 6797.5,
+      "sd": 19.806003579161995,
+      "ci_low": 6783.331638559966,
+      "ci_high": 6811.668361440034,
+      "n": 10
+    },
+    "n_l3_distinct": {
+      "mean": 3560.6,
+      "sd": 43.22345042528033,
+      "ci_low": 3529.679806238395,
+      "ci_high": 3591.520193761605,
+      "n": 10
+    },
+    "f1_grouped": {
+      "mean": 0.766498493645533,
+      "sd": 0.008724161933914235,
+      "ci_low": 0.760257604157301,
+      "ci_high": 0.772739383133765,
+      "n": 10
+    },
+    "test_copy_in_train_grouped": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n": 10
+    },
+    "test_copy_in_train_random": {
+      "mean": 0.4443149967940235,
+      "sd": 0.01181912507968158,
+      "ci_low": 0.43586010404574216,
+      "ci_high": 0.4527698895423048,
+      "n": 10
+    },
+    "noreuse_l3_available": {
+      "mean": 9548.2,
+      "sd": 66.57460309891286,
+      "ci_low": 9500.575397910938,
+      "ci_high": 9595.824602089064,
+      "n": 10
+    },
+    "noreuse_n_final": {
+      "mean": 9781.3,
+      "sd": 18.0926627240007,
+      "ci_low": 9768.357288772988,
+      "ci_high": 9794.24271122701,
+      "n": 10
+    },
+    "noreuse_conformance": {
+      "mean": 0.9781299999999999,
+      "sd": 0.0018092662724000703,
+      "ci_low": 0.9768357288772987,
+      "ci_high": 0.9794242711227011,
+      "n": 10
+    },
+    "noreuse_f1_grouped": {
+      "mean": 0.7591428816557659,
+      "sd": 0.009540890202932613,
+      "ci_low": 0.7523177399599902,
+      "ci_high": 0.7659680233515417,
+      "n": 10
+    },
+    "noreuse_f1_random": {
+      "mean": 0.7721863819003854,
+      "sd": 0.00872275524934928,
+      "ci_low": 0.7659464986936715,
+      "ci_high": 0.7784262651070992,
+      "n": 10
+    },
+    "noreuse_n_classes": {
+      "mean": 14.0,
+      "sd": 0.0,
+      "ci_low": 14.0,
+      "ci_high": 14.0,
+      "n": 10
+    }
+  },
+  "per_class_f1_mean": {
+    "bppv_pc": 0.9955460645542736,
+    "cardiovascular": 0.173000123143784,
+    "cervicogenic": 0.8614664750804737,
+    "labyrinthitis": 0.9892455043528681,
+    "medication_induced": 0.49694148672237615,
+    "menieres": 0.7653716407778006,
+    "ms": 0.8051965494505857,
+    "orthostatic_hod": 0.3446365710110404,
+    "other": 0.6852398007368514,
+    "pppd": 0.9429920855197682,
+    "stroke": 0.9871437690793018,
+    "tia": 0.9093301494004529,
+    "vestibular_migraine": 0.7831484370816408,
+    "vestibular_neuritis": 0.9917202541262438
+  },
+  "per_class_f1_mean_noreuse": {
+    "bppv_pc": 0.9924033068632905,
+    "cardiovascular": 0.1520358740921591,
+    "cervicogenic": 0.8598435295567575,
+    "labyrinthitis": 0.9859024735563688,
+    "medication_induced": 0.5172233493013143,
+    "menieres": 0.7015712967583208,
+    "ms": 0.7996734351189491,
+    "orthostatic_hod": 0.3254974222690523,
+    "other": 0.6964483578799939,
+    "pppd": 0.953761083975331,
+    "stroke": 0.9882975986401636,
+    "tia": 0.912292857264295,
+    "vestibular_migraine": 0.7556931866656751,
+    "vestibular_neuritis": 0.9873565712390515
+  },
+  "mean_records_per_class_by_layer": {
+    "bppv_pc": {
+      "L1": 209.3,
+      "L3": 335.4
+    },
+    "cardiovascular": {
+      "L1": 208.9,
+      "L3": 0.0
+    },
+    "cervicogenic": {
+      "L1": 214.8,
+      "L3": 848.0
+    },
+    "labyrinthitis": {
+      "L1": 213.2,
+      "L3": 55.4
+    },
+    "medication_induced": {
+      "L1": 212.0,
+      "L3": 0.0
+    },
+    "menieres": {
+      "L1": 218.9,
+      "L3": 738.7
+    },
+    "ms": {
+      "L1": 215.2,
+      "L3": 743.6
+    },
+    "orthostatic_hod": {
+      "L1": 217.6,
+      "L3": 0.0
+    },
+    "other": {
+      "L1": 219.7,
+      "L3": 655.9
+    },
+    "pppd": {
+      "L1": 211.4,
+      "L3": 137.9
+    },
+    "stroke": {
+      "L1": 213.8,
+      "L3": 903.1
+    },
+    "tia": {
+      "L1": 213.4,
+      "L3": 1665.6
+    },
+    "vestibular_migraine": {
+      "L1": 216.3,
+      "L3": 549.4
+    },
+    "vestibular_neuritis": {
+      "L1": 215.5,
+      "L3": 164.5
+    }
+  },
+  "seed0_distinct_test_records_per_class": {
+    "tia": 320,
+    "menieres": 187,
+    "medication_induced": 69,
+    "other": 140,
+    "pppd": 66,
+    "vestibular_migraine": 157,
+    "stroke": 236,
+    "bppv_pc": 127,
+    "cervicogenic": 187,
+    "ms": 178,
+    "vestibular_neuritis": 98,
+    "cardiovascular": 61,
+    "labyrinthitis": 67,
+    "orthostatic_hod": 59
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "l3_retained_available": 4765,
+      "l3_quota": 7000,
+      "n_final": 9820,
+      "n_distinct": 6567,
+      "n_l3_final": 6820,
+      "n_l3_distinct": 3567,
+      "f1_grouped": 0.7812756170272585,
+      "test_copy_in_train_grouped": 0.0,
+      "test_copy_in_train_random": 0.4456890699253225,
+      "noreuse_l3_available": 9494,
+      "noreuse_n_final": 9798,
+      "noreuse_conformance": 0.9798,
+      "noreuse_f1_grouped": 0.7749918471750775,
+      "noreuse_f1_random": 0.7839274805768153,
+      "noreuse_n_classes": 14
+    },
+    {
+      "seed": 1,
+      "l3_retained_available": 4684,
+      "l3_quota": 7000,
+      "n_final": 9772,
+      "n_distinct": 6496,
+      "n_l3_final": 6772,
+      "n_l3_distinct": 3496,
+      "f1_grouped": 0.7732358013585013,
+      "test_copy_in_train_grouped": 0.0,
+      "test_copy_in_train_random": 0.45941336971350616,
+      "noreuse_l3_available": 9525,
+      "noreuse_n_final": 9758,
+      "noreuse_conformance": 0.9758,
+      "noreuse_f1_grouped": 0.7679664939467131,
+      "noreuse_f1_random": 0.7747273939329034,
+      "noreuse_n_classes": 14
+    },
+    {
+      "seed": 2,
+      "l3_retained_available": 4818,
+      "l3_quota": 7000,
+      "n_final": 9831,
+      "n_distinct": 6580,
+      "n_l3_final": 6831,
+      "n_l3_distinct": 3580,
+      "f1_grouped": 0.7672853062969205,
+      "test_copy_in_train_grouped": 0.0,
+      "test_copy_in_train_random": 0.44440677966101694,
+      "noreuse_l3_available": 9603,
+      "noreuse_n_final": 9782,
+      "noreuse_conformance": 0.9782,
+      "noreuse_f1_grouped": 0.759007183422657,
+      "noreuse_f1_random": 0.779281352859426,
+      "noreuse_n_classes": 14
+    },
+    {
+      "seed": 3,
+      "l3_retained_available": 4836,
+      "l3_quota": 7000,
+      "n_final": 9794,
+      "n_distinct": 6593,
+      "n_l3_final": 6794,
+      "n_l3_distinct": 3593,
+      "f1_grouped": 0.7529495879453678,
+      "test_copy_in_train_grouped": 0.0,
+      "test_copy_in_train_random": 0.42939775433821026,
+      "noreuse_l3_available": 9623,
+      "noreuse_n_final": 9800,
+      "noreuse_conformance": 0.98,
+      "noreuse_f1_grouped": 0.7431899541163011,
+      "noreuse_f1_random": 0.7714532412700897,
+      "noreuse_n_classes": 14
+    },
+    {
+      "seed": 4,
+      "l3_retained_available": 4731,
+      "l3_quota": 7000,
+      "n_final": 9795,
+      "n_distinct": 6554,
+      "n_l3_final": 6795,
+      "n_l3_distinct": 3554,
+      "f1_grouped": 0.7673623187100899,
+      "test_copy_in_train_grouped": 0.0,
+      "test_copy_in_train_random": 0.4477713507995917,
+      "noreuse_l3_available": 9493,
+      "noreuse_n_final": 9785,
+      "noreuse_conformance": 0.9785,
+      "noreuse_f1_grouped": 0.7709109227286366,
+      "noreuse_f1_random": 0.7534486762327209,
+      "noreuse_n_classes": 14
+    },
+    {
+      "seed": 5,
+      "l3_retained_available": 4908,
+      "l3_quota": 7000,
+      "n_final": 9795,
+      "n_distinct": 6647,
+      "n_l3_final": 6795,
+      "n_l3_distinct": 3647,
+      "f1_grouped": 0.7623478027112045,
+      "test_copy_in_train_grouped": 0.0,
+      "test_copy_in_train_random": 0.4229329703980946,
+      "noreuse_l3_available": 9583,
+      "noreuse_n_final": 9797,
+      "noreuse_conformance": 0.9797,
+      "noreuse_f1_grouped": 0.75374717561763,
+      "noreuse_f1_random": 0.7759914914044247,
+      "noreuse_n_classes": 14
+    },
+    {
+      "seed": 6,
+      "l3_retained_available": 4657,
+      "l3_quota": 7000,
+      "n_final": 9804,
+      "n_distinct": 6503,
+      "n_l3_final": 6804,
+      "n_l3_distinct": 3503,
+      "f1_grouped": 0.7589609602097661,
+      "test_copy_in_train_grouped": 0.0,
+      "test_copy_in_train_random": 0.46057104010876954,
+      "noreuse_l3_available": 9465,
+      "noreuse_n_final": 9758,
+      "noreuse_conformance": 0.9758,
+      "noreuse_f1_grouped": 0.756064464401394,
+      "noreuse_f1_random": 0.7664407701377277,
+      "noreuse_n_classes": 14
+    },
+    {
+      "seed": 7,
+      "l3_retained_available": 4768,
+      "l3_quota": 7000,
+      "n_final": 9764,
+      "n_distinct": 6567,
+      "n_l3_final": 6764,
+      "n_l3_distinct": 3567,
+      "f1_grouped": 0.7698866211391845,
+      "test_copy_in_train_grouped": 0.0,
+      "test_copy_in_train_random": 0.4378839590443686,
+      "noreuse_l3_available": 9552,
+      "noreuse_n_final": 9762,
+      "noreuse_conformance": 0.9762,
+      "noreuse_f1_grouped": 0.7579478623879016,
+      "noreuse_f1_random": 0.77327867737425,
+      "noreuse_n_classes": 14
+    },
+    {
+      "seed": 8,
+      "l3_retained_available": 4837,
+      "l3_quota": 7000,
+      "n_final": 9795,
+      "n_distinct": 6555,
+      "n_l3_final": 6795,
+      "n_l3_distinct": 3555,
+      "f1_grouped": 0.7571825699016126,
+      "test_copy_in_train_grouped": 0.0,
+      "test_copy_in_train_random": 0.44538958829533853,
+      "noreuse_l3_available": 9660,
+      "noreuse_n_final": 9770,
+      "noreuse_conformance": 0.977,
+      "noreuse_f1_grouped": 0.7540567147521988,
+      "noreuse_f1_random": 0.764977302649637,
+      "noreuse_n_classes": 14
+    },
+    {
+      "seed": 9,
+      "l3_retained_available": 4744,
+      "l3_quota": 7000,
+      "n_final": 9805,
+      "n_distinct": 6544,
+      "n_l3_final": 6805,
+      "n_l3_distinct": 3544,
+      "f1_grouped": 0.7744983511554239,
+      "test_copy_in_train_grouped": 0.0,
+      "test_copy_in_train_random": 0.4496940856560163,
+      "noreuse_l3_available": 9484,
+      "noreuse_n_final": 9803,
+      "noreuse_conformance": 0.9803,
+      "noreuse_f1_grouped": 0.7535461980091497,
+      "noreuse_f1_random": 0.7783374325658594,
+      "noreuse_n_classes": 14
+    }
+  ]
+}
