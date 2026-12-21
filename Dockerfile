@@ -14,6 +14,6 @@ COPY requirements.txt ./
 RUN pip install --upgrade pip && pip install -r requirements.txt
 
 COPY . .
-RUN pip install -e .
+RUN pip install --no-deps -e .
 
 CMD ["python", "-m", "pytest", "tests", "--no-cov", "-q"]

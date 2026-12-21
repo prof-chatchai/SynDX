@@ -1,7 +1,7 @@
 """Enumerate the discretised space under the v2 criteria constraints.
 
-Writes results/revision/enumeration_v2.json and results/revision/rule_provenance.csv.
-Valid cells are written to results/revision/valid_cells_v2.csv.gz (not committed).
+Writes results/revision_noresample/enumeration_v2.json and results/revision_noresample/rule_provenance.csv.
+Valid cells are written to results/revision_noresample/valid_cells_v2.csv.gz (not committed).
 """
 import json
 import sys
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from syndx.phase1_knowledge import criteria_v2 as cv  # noqa: E402
 
-OUT = ROOT / "results" / "revision"
+OUT = ROOT / "results" / "revision_noresample"
 
 
 def main():

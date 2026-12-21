@@ -3,7 +3,7 @@
 Structural validation uses the `fhir.resources` (R4B) pydantic models. No
 terminology binding (SNOMED CT / LOINC codes) is produced: concepts are given
 as text only. Writes results/revision_noresample/fhir_example_bundle.json and
-results/revision/fhir_validation.json.
+results/revision_noresample/fhir_validation.json.
 """
 import json
 import sys
