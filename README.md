@@ -1,3 +1,19 @@
+# SynDX-Hybrid: A Provenance-Annotated Constraint Knowledge Base for Generating and Checking Synthetic Vestibular Data
+
+## Version 2 (current)
+
+Results of the current manuscript come from `scripts/revision/` and `results/revision_noresample/`. Re-run everything with:
+
+```bash
+bash scripts/revision/run_all_noresample.sh
+```
+
+All data are synthetic. The constraints are derived only partly from published criteria and are not clinician-validated.
+
+## Version 1 (superseded)
+
+The text below describes the earlier pipeline (`scripts/run_all.py`). Its figures are superseded and should not be cited; later audit found defects that version 2 corrects.
+
 # SynDX-Hybrid: Guideline-Grounded Synthetic Medical Data with Built-in Provenance (SynDX)
 
 > Regenerate, from a fixed seed, every headline number behind the SynDX-Hybrid synthetic vestibular cohort and its explainability and counterfactual evidence.
