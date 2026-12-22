@@ -54,6 +54,25 @@ MANUSCRIPT = [
     ("rules", "records_where_any_placeholder_fired", 0, 0, 0),
     ("cpt", "nominal/l2_admissible_rate", .651, 3, .002),
     ("fhir_validation", "n_valid", 9448, 0, 0),
+    # results/strengthening (written by sat_analysis.py, run_strengthening.py, run_second_domain.py)
+    ("strengthening/sat_analysis", "equivalence/cell_mismatches", 0, 0, 0),
+    ("strengthening/sat_analysis", "equivalence/random_mismatches", 0, 0, 0),
+    ("strengthening/sat_analysis", "coverage/admit_a_named_diagnosis", 330320, 0, 0),
+    ("strengthening/sat_analysis", "coverage/admit_two_or_more_named", 188558, 0, 0),
+    ("strengthening/sat_analysis", "pairwise/n_overlapping", 37, 0, 0),
+    ("strengthening/sat_analysis", "mutation/mutants", 259, 0, 0),
+    ("strengthening/sat_analysis", "mutation/non_equivalent", 233, 0, 0),
+    ("strengthening/sat_analysis", "mutation/killed_by_12_tests", 99, 0, 0),
+    ("strengthening/sat_analysis", "mutation/killed_by_cohort_check", 86, 0, 0),
+    ("strengthening/sat_analysis", "mutation/killed_by_tests_or_cohort_check", 134, 0, 0),
+    ("strengthening/feature_ablation", "summary/selected_pool|without_hearing/macro_f1/mean", .645, 3, .005),
+    ("strengthening/feature_ablation", "summary/selected_pool|plus_sbp_neuro/macro_f1/mean", .807, 3, .005),
+    ("strengthening/feature_ablation", "summary/selected_pool|plus_missingness_only/macro_f1/mean", .781, 3, .005),
+    ("strengthening/feature_ablation", "summary/layer1_only|plus_sbp_neuro/macro_f1/mean", .729, 3, .005),
+    ("strengthening/fair_baselines", "summary/TVAE|validator filter/macro_f1/mean", .693, 3, .01),
+    ("strengthening/fair_baselines", "summary/CTGAN|unfiltered/acceptance/mean", .543, 3, .01),
+    ("strengthening/second_domain", "classifier/macro_f1_mean", .968, 3, .005),
+    ("strengthening/second_domain", "vectors_admitting_two_or_more", 72, 0, 0),
 ]
 
 
@@ -92,7 +111,8 @@ def check_manuscript(new_dir):
     rows = []
     for name, key, printed, dec, tol in MANUSCRIPT:
         try:
-            v = lookup(json.loads((new_dir / f"{name}.json").read_text(encoding="utf-8")), key)
+            base = new_dir.parent if name.startswith("strengthening/") else new_dir
+            v = lookup(json.loads((base / f"{name}.json").read_text(encoding="utf-8")), key)
         except (FileNotFoundError, KeyError):
             rows.append({"file": name, "key": key, "printed": printed, "new": None, "status": "differ"})
             continue
