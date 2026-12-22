@@ -1,0 +1,104 @@
+{
+  "total_cells_per_label": 331776,
+  "total_cells": 1990656,
+  "admissible_cells_per_diagnosis": {
+    "migraine_without_aura": 12960,
+    "infrequent_episodic_tth": 6480,
+    "frequent_episodic_tth": 3240,
+    "chronic_tth": 9720,
+    "cluster_headache": 3456,
+    "other": 331776
+  },
+  "admissible_cells_total": 367632,
+  "vectors_admitting_a_named_diagnosis": 35784,
+  "vectors_admitting_exactly_one": 35712,
+  "vectors_admitting_two_or_more": 72,
+  "pairs_sharing_cells": {
+    "infrequent_episodic_tth|cluster_headache": 36,
+    "frequent_episodic_tth|cluster_headache": 18,
+    "chronic_tth|cluster_headache": 18
+  },
+  "simplifications": [
+    "Attack counts are banded (<5, 5-9, >=10); 'at least 10 episodes' for tension-type headache uses >=10.",
+    "Chronic tension-type headache criterion B 'lasting hours to days, or unremitting' is read as >=1 h.",
+    "Chronic tension-type headache allows 'mild nausea' in the criteria; nausea is binary here (any nausea or vomiting).",
+    "Cluster headache note on attacks outside the stated range for part of the time course is not encoded.",
+    "Criterion 'not better accounted for by another ICHD-3 diagnosis' is not encoded; overlaps are reported instead.",
+    "Chronic migraine, migraine with aura, probable subtypes and secondary headaches are not encoded."
+  ],
+  "classifier": {
+    "protocol": "1000 records per label drawn from admissible cells (with repeats where a label has <1000 cells), grouped split by cell",
+    "macro_f1_mean": 0.9681849212633772,
+    "macro_f1_sd": 0.00431884887851816,
+    "per_class_f1_mean": {
+      "migraine_without_aura": 0.973883928831877,
+      "infrequent_episodic_tth": 0.9814985335866504,
+      "frequent_episodic_tth": 0.9854999769537137,
+      "chronic_tth": 0.9750238424402748,
+      "cluster_headache": 0.9848618670961773,
+      "other": 0.9083413786715694
+    },
+    "per_seed": [
+      {
+        "seed": 0,
+        "n": 6000,
+        "distinct_cells": 5980,
+        "macro_f1": 0.9761149511201744
+      },
+      {
+        "seed": 1,
+        "n": 6000,
+        "distinct_cells": 5979,
+        "macro_f1": 0.964700878485436
+      },
+      {
+        "seed": 2,
+        "n": 6000,
+        "distinct_cells": 5971,
+        "macro_f1": 0.9681664111587258
+      },
+      {
+        "seed": 3,
+        "n": 6000,
+        "distinct_cells": 5982,
+        "macro_f1": 0.9688312418265485
+      },
+      {
+        "seed": 4,
+        "n": 6000,
+        "distinct_cells": 5977,
+        "macro_f1": 0.9692516820271994
+      },
+      {
+        "seed": 5,
+        "n": 6000,
+        "distinct_cells": 5980,
+        "macro_f1": 0.9705049637288333
+      },
+      {
+        "seed": 6,
+        "n": 6000,
+        "distinct_cells": 5977,
+        "macro_f1": 0.9607225277838592
+      },
+      {
+        "seed": 7,
+        "n": 6000,
+        "distinct_cells": 5983,
+        "macro_f1": 0.9722557437318186
+      },
+      {
+        "seed": 8,
+        "n": 6000,
+        "distinct_cells": 5980,
+        "macro_f1": 0.9662840787393274
+      },
+      {
+        "seed": 9,
+        "n": 6000,
+        "distinct_cells": 5984,
+        "macro_f1": 0.9650167340318486
+      }
+    ]
+  }
+}

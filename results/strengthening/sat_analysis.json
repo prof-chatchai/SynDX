@@ -1,0 +1,809 @@
+{
+  "z3_version": "4.15.4",
+  "equivalence": {
+    "cells_compared": 12644352,
+    "cell_mismatches": 0,
+    "random_records": 200000,
+    "random_mismatches": 0,
+    "random_admissible": 17636
+  },
+  "per_diagnosis": {
+    "stroke": {
+      "satisfiable": true,
+      "admissible_cells": 7680,
+      "matches_enumeration": true
+    },
+    "tia": {
+      "satisfiable": true,
+      "admissible_cells": 28160,
+      "matches_enumeration": true
+    },
+    "ms": {
+      "satisfiable": true,
+      "admissible_cells": 143360,
+      "matches_enumeration": true
+    },
+    "bppv_pc": {
+      "satisfiable": true,
+      "admissible_cells": 384,
+      "matches_enumeration": true
+    },
+    "vestibular_neuritis": {
+      "satisfiable": true,
+      "admissible_cells": 1344,
+      "matches_enumeration": true
+    },
+    "labyrinthitis": {
+      "satisfiable": true,
+      "admissible_cells": 1344,
+      "matches_enumeration": true
+    },
+    "menieres": {
+      "satisfiable": true,
+      "admissible_cells": 21504,
+      "matches_enumeration": true
+    },
+    "vestibular_migraine": {
+      "satisfiable": true,
+      "admissible_cells": 16128,
+      "matches_enumeration": true
+    },
+    "pppd": {
+      "satisfiable": true,
+      "admissible_cells": 288,
+      "matches_enumeration": true
+    },
+    "orthostatic_hod": {
+      "satisfiable": true,
+      "admissible_cells": 24576,
+      "matches_enumeration": true
+    },
+    "cardiovascular": {
+      "satisfiable": true,
+      "admissible_cells": 286720,
+      "matches_enumeration": true
+    },
+    "medication_induced": {
+      "satisfiable": true,
+      "admissible_cells": 43008,
+      "matches_enumeration": true
+    },
+    "cervicogenic": {
+      "satisfiable": true,
+      "admissible_cells": 6144,
+      "matches_enumeration": true
+    },
+    "other": {
+      "satisfiable": true,
+      "admissible_cells": 344064,
+      "matches_enumeration": true
+    }
+  },
+  "total_admissible_cells": 924704,
+  "pairwise": {
+    "n_pairs": 78,
+    "n_disjoint": 41,
+    "n_overlapping": 37,
+    "pairs": [
+      {
+        "a": "stroke",
+        "b": "tia",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "stroke",
+        "b": "ms",
+        "overlap_sat": true,
+        "shared_cells": 3584
+      },
+      {
+        "a": "stroke",
+        "b": "bppv_pc",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "stroke",
+        "b": "vestibular_neuritis",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "stroke",
+        "b": "labyrinthitis",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "stroke",
+        "b": "menieres",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "stroke",
+        "b": "vestibular_migraine",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "stroke",
+        "b": "pppd",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "stroke",
+        "b": "orthostatic_hod",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "stroke",
+        "b": "cardiovascular",
+        "overlap_sat": true,
+        "shared_cells": 6400
+      },
+      {
+        "a": "stroke",
+        "b": "medication_induced",
+        "overlap_sat": true,
+        "shared_cells": 768
+      },
+      {
+        "a": "stroke",
+        "b": "cervicogenic",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "tia",
+        "b": "ms",
+        "overlap_sat": true,
+        "shared_cells": 11200
+      },
+      {
+        "a": "tia",
+        "b": "bppv_pc",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "tia",
+        "b": "vestibular_neuritis",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "tia",
+        "b": "labyrinthitis",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "tia",
+        "b": "menieres",
+        "overlap_sat": true,
+        "shared_cells": 2816
+      },
+      {
+        "a": "tia",
+        "b": "vestibular_migraine",
+        "overlap_sat": true,
+        "shared_cells": 2112
+      },
+      {
+        "a": "tia",
+        "b": "pppd",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "tia",
+        "b": "orthostatic_hod",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "tia",
+        "b": "cardiovascular",
+        "overlap_sat": true,
+        "shared_cells": 25600
+      },
+      {
+        "a": "tia",
+        "b": "medication_induced",
+        "overlap_sat": true,
+        "shared_cells": 3520
+      },
+      {
+        "a": "tia",
+        "b": "cervicogenic",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "ms",
+        "b": "bppv_pc",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "ms",
+        "b": "vestibular_neuritis",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "ms",
+        "b": "labyrinthitis",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "ms",
+        "b": "menieres",
+        "overlap_sat": true,
+        "shared_cells": 8960
+      },
+      {
+        "a": "ms",
+        "b": "vestibular_migraine",
+        "overlap_sat": true,
+        "shared_cells": 2688
+      },
+      {
+        "a": "ms",
+        "b": "pppd",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "ms",
+        "b": "orthostatic_hod",
+        "overlap_sat": true,
+        "shared_cells": 10240
+      },
+      {
+        "a": "ms",
+        "b": "cardiovascular",
+        "overlap_sat": true,
+        "shared_cells": 107520
+      },
+      {
+        "a": "ms",
+        "b": "medication_induced",
+        "overlap_sat": true,
+        "shared_cells": 21504
+      },
+      {
+        "a": "ms",
+        "b": "cervicogenic",
+        "overlap_sat": true,
+        "shared_cells": 1024
+      },
+      {
+        "a": "bppv_pc",
+        "b": "vestibular_neuritis",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "bppv_pc",
+        "b": "labyrinthitis",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "bppv_pc",
+        "b": "menieres",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "bppv_pc",
+        "b": "vestibular_migraine",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "bppv_pc",
+        "b": "pppd",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "bppv_pc",
+        "b": "orthostatic_hod",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "bppv_pc",
+        "b": "cardiovascular",
+        "overlap_sat": true,
+        "shared_cells": 320
+      },
+      {
+        "a": "bppv_pc",
+        "b": "medication_induced",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "bppv_pc",
+        "b": "cervicogenic",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "vestibular_neuritis",
+        "b": "labyrinthitis",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "vestibular_neuritis",
+        "b": "menieres",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "vestibular_neuritis",
+        "b": "vestibular_migraine",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "vestibular_neuritis",
+        "b": "pppd",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "vestibular_neuritis",
+        "b": "orthostatic_hod",
+        "overlap_sat": true,
+        "shared_cells": 96
+      },
+      {
+        "a": "vestibular_neuritis",
+        "b": "cardiovascular",
+        "overlap_sat": true,
+        "shared_cells": 1120
+      },
+      {
+        "a": "vestibular_neuritis",
+        "b": "medication_induced",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "vestibular_neuritis",
+        "b": "cervicogenic",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "labyrinthitis",
+        "b": "menieres",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "labyrinthitis",
+        "b": "vestibular_migraine",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "labyrinthitis",
+        "b": "pppd",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "labyrinthitis",
+        "b": "orthostatic_hod",
+        "overlap_sat": true,
+        "shared_cells": 96
+      },
+      {
+        "a": "labyrinthitis",
+        "b": "cardiovascular",
+        "overlap_sat": true,
+        "shared_cells": 1120
+      },
+      {
+        "a": "labyrinthitis",
+        "b": "medication_induced",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "labyrinthitis",
+        "b": "cervicogenic",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "menieres",
+        "b": "vestibular_migraine",
+        "overlap_sat": true,
+        "shared_cells": 2688
+      },
+      {
+        "a": "menieres",
+        "b": "pppd",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "menieres",
+        "b": "orthostatic_hod",
+        "overlap_sat": true,
+        "shared_cells": 1536
+      },
+      {
+        "a": "menieres",
+        "b": "cardiovascular",
+        "overlap_sat": true,
+        "shared_cells": 17920
+      },
+      {
+        "a": "menieres",
+        "b": "medication_induced",
+        "overlap_sat": true,
+        "shared_cells": 2688
+      },
+      {
+        "a": "menieres",
+        "b": "cervicogenic",
+        "overlap_sat": true,
+        "shared_cells": 384
+      },
+      {
+        "a": "vestibular_migraine",
+        "b": "pppd",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "vestibular_migraine",
+        "b": "orthostatic_hod",
+        "overlap_sat": true,
+        "shared_cells": 1152
+      },
+      {
+        "a": "vestibular_migraine",
+        "b": "cardiovascular",
+        "overlap_sat": true,
+        "shared_cells": 13440
+      },
+      {
+        "a": "vestibular_migraine",
+        "b": "medication_induced",
+        "overlap_sat": true,
+        "shared_cells": 2016
+      },
+      {
+        "a": "vestibular_migraine",
+        "b": "cervicogenic",
+        "overlap_sat": true,
+        "shared_cells": 576
+      },
+      {
+        "a": "pppd",
+        "b": "orthostatic_hod",
+        "overlap_sat": true,
+        "shared_cells": 48
+      },
+      {
+        "a": "pppd",
+        "b": "cardiovascular",
+        "overlap_sat": true,
+        "shared_cells": 240
+      },
+      {
+        "a": "pppd",
+        "b": "medication_induced",
+        "overlap_sat": true,
+        "shared_cells": 288
+      },
+      {
+        "a": "pppd",
+        "b": "cervicogenic",
+        "overlap_sat": true,
+        "shared_cells": 96
+      },
+      {
+        "a": "orthostatic_hod",
+        "b": "cardiovascular",
+        "overlap_sat": true,
+        "shared_cells": 20480
+      },
+      {
+        "a": "orthostatic_hod",
+        "b": "medication_induced",
+        "overlap_sat": true,
+        "shared_cells": 3072
+      },
+      {
+        "a": "orthostatic_hod",
+        "b": "cervicogenic",
+        "overlap_sat": false,
+        "shared_cells": 0
+      },
+      {
+        "a": "cardiovascular",
+        "b": "medication_induced",
+        "overlap_sat": true,
+        "shared_cells": 35840
+      },
+      {
+        "a": "cardiovascular",
+        "b": "cervicogenic",
+        "overlap_sat": true,
+        "shared_cells": 5120
+      },
+      {
+        "a": "medication_induced",
+        "b": "cervicogenic",
+        "overlap_sat": true,
+        "shared_cells": 3072
+      }
+    ]
+  },
+  "coverage": {
+    "feature_vectors": 903168,
+    "satisfy_global_rules": 344064,
+    "admit_a_named_diagnosis": 330320,
+    "only_residual_class": 13744,
+    "admit_exactly_one_named": 141762,
+    "admit_two_or_more_named": 188558,
+    "max_named_per_vector": 6
+  },
+  "implied_conjuncts": [
+    {
+      "diagnosis": "stroke",
+      "conjunct": "G2",
+      "formula": "Implies(timing == 1, duration_h <= 24)"
+    },
+    {
+      "diagnosis": "stroke",
+      "conjunct": "G3",
+      "formula": "Implies(timing == 2, duration_h > 72)"
+    },
+    {
+      "diagnosis": "tia",
+      "conjunct": "G1",
+      "formula": "Implies(timing == 0, duration_h >= 24)"
+    },
+    {
+      "diagnosis": "tia",
+      "conjunct": "G3",
+      "formula": "Implies(timing == 2, duration_h > 72)"
+    },
+    {
+      "diagnosis": "bppv_pc",
+      "conjunct": "G1",
+      "formula": "Implies(timing == 0, duration_h >= 24)"
+    },
+    {
+      "diagnosis": "bppv_pc",
+      "conjunct": "G2",
+      "formula": "Implies(timing == 1, duration_h <= 24)"
+    },
+    {
+      "diagnosis": "bppv_pc",
+      "conjunct": "G3",
+      "formula": "Implies(timing == 2, duration_h > 72)"
+    },
+    {
+      "diagnosis": "bppv_pc",
+      "conjunct": "B1.1",
+      "formula": "timing == 1"
+    },
+    {
+      "diagnosis": "vestibular_neuritis",
+      "conjunct": "G2",
+      "formula": "Implies(timing == 1, duration_h <= 24)"
+    },
+    {
+      "diagnosis": "vestibular_neuritis",
+      "conjunct": "G3",
+      "formula": "Implies(timing == 2, duration_h > 72)"
+    },
+    {
+      "diagnosis": "labyrinthitis",
+      "conjunct": "G2",
+      "formula": "Implies(timing == 1, duration_h <= 24)"
+    },
+    {
+      "diagnosis": "labyrinthitis",
+      "conjunct": "G3",
+      "formula": "Implies(timing == 2, duration_h > 72)"
+    },
+    {
+      "diagnosis": "menieres",
+      "conjunct": "G1",
+      "formula": "Implies(timing == 0, duration_h >= 24)"
+    },
+    {
+      "diagnosis": "menieres",
+      "conjunct": "G2",
+      "formula": "Implies(timing == 1, duration_h <= 24)"
+    },
+    {
+      "diagnosis": "menieres",
+      "conjunct": "G3",
+      "formula": "Implies(timing == 2, duration_h > 72)"
+    },
+    {
+      "diagnosis": "menieres",
+      "conjunct": "D1.1",
+      "formula": "timing == 1"
+    },
+    {
+      "diagnosis": "vestibular_migraine",
+      "conjunct": "G1",
+      "formula": "Implies(timing == 0, duration_h >= 24)"
+    },
+    {
+      "diagnosis": "vestibular_migraine",
+      "conjunct": "G2",
+      "formula": "Implies(timing == 1, duration_h <= 24)"
+    },
+    {
+      "diagnosis": "vestibular_migraine",
+      "conjunct": "G3",
+      "formula": "Implies(timing == 2, duration_h > 72)"
+    },
+    {
+      "diagnosis": "vestibular_migraine",
+      "conjunct": "V1.3",
+      "formula": "duration_h <= 24"
+    },
+    {
+      "diagnosis": "pppd",
+      "conjunct": "G1",
+      "formula": "Implies(timing == 0, duration_h >= 24)"
+    },
+    {
+      "diagnosis": "pppd",
+      "conjunct": "G2",
+      "formula": "Implies(timing == 1, duration_h <= 24)"
+    }
+  ],
+  "global_rules_binding_for": {
+    "G1": [
+      "stroke",
+      "ms",
+      "vestibular_neuritis",
+      "labyrinthitis",
+      "orthostatic_hod",
+      "cardiovascular",
+      "medication_induced",
+      "cervicogenic",
+      "other"
+    ],
+    "G2": [
+      "tia",
+      "ms",
+      "orthostatic_hod",
+      "cardiovascular",
+      "medication_induced",
+      "cervicogenic",
+      "other"
+    ],
+    "G3": [
+      "ms",
+      "pppd",
+      "orthostatic_hod",
+      "cardiovascular",
+      "medication_induced",
+      "cervicogenic",
+      "other"
+    ]
+  },
+  "never_binding_rules": [],
+  "cohort_probe": {
+    "n": 9448,
+    "trigger_other_not_enumerated": 10,
+    "pppd_min_duration_h_allowed": ">72 (published criterion: >= 3 months)",
+    "pppd_records_below_2160h": 105,
+    "pppd_records": 225,
+    "sbp_missing_by_layer": {
+      "L1": 0.0,
+      "L2": 1.0,
+      "L3": 1.0
+    },
+    "orthostatic_admissible_with_missing_sbp": 0
+  },
+  "mutation": {
+    "mutants": 259,
+    "errored": 0,
+    "equivalent_on_discretised_space": 26,
+    "non_equivalent": 233,
+    "killed_by_12_tests": 99,
+    "killed_by_cohort_check": 86,
+    "killed_by_tests_or_cohort_check": 134,
+    "killed_by_enumeration_counts": 233,
+    "by_operator": {
+      "category_swap": {
+        "n": 15,
+        "tests": 10,
+        "cohort": 15,
+        "either": 15
+      },
+      "connective_swap": {
+        "n": 51,
+        "tests": 23,
+        "cohort": 10,
+        "either": 28
+      },
+      "delete_rule": {
+        "n": 16,
+        "tests": 7,
+        "cohort": 0,
+        "either": 7
+      },
+      "drop_left_operand": {
+        "n": 48,
+        "tests": 18,
+        "cohort": 10,
+        "either": 23
+      },
+      "drop_right_operand": {
+        "n": 50,
+        "tests": 14,
+        "cohort": 10,
+        "either": 19
+      },
+      "relational_boundary": {
+        "n": 9,
+        "tests": 6,
+        "cohort": 9,
+        "either": 9
+      },
+      "relational_reverse": {
+        "n": 12,
+        "tests": 8,
+        "cohort": 12,
+        "either": 12
+      },
+      "remove_negation": {
+        "n": 12,
+        "tests": 8,
+        "cohort": 12,
+        "either": 12
+      },
+      "threshold_change": {
+        "n": 20,
+        "tests": 5,
+        "cohort": 8,
+        "either": 9
+      }
+    },
+    "undetected_by_tests_and_cohort_by_rule": {
+      "L1": 16,
+      "normal_exam": 12,
+      "K1": 10,
+      "N1": 8,
+      "T1": 8,
+      "S1": 7,
+      "R1": 7,
+      "B1": 5,
+      "M1": 5,
+      "O1": 4,
+      "V1": 4,
+      "D1": 4,
+      "G1": 2,
+      "P1": 2,
+      "G2": 2,
+      "C1": 2,
+      "sbp_low": 1
+    }
+  }
+}
